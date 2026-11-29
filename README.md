@@ -17,3 +17,22 @@ Dữ liệu phân công nhiệm vụ được đồng bộ từ Google Trang tí
 | R – Kết quả | Tuấn, Kiệt | dashboard các phát hiện chính, thông điệp chính, ít nhất hai khuyến nghị có phân tích/trực quan hóa hỗ trợ. | https://drive.google.com/file/d/18fco5rWDrPbjPSxNeCsUqC23vPDJeB6s/view?usp=drive_link | |
 | Hướng phát triển | Hùng | phân tích và dữ liệu bổ sung nên có trong tương lai, câu hỏi nằm ngoài phạm vi đề tài. | https://drive.google.com/drive/folders/18mzLcAuXKne7B0iuFA6GH7QtnGKeZXHm?usp=sharing | |
 | Tổng hợp báo cáo | Thảo | word, Theo cấu trúc 7 phần ở trên; bảng, hình, tính toán chi tiết đưa vào phụ lục.<br>Số trang theo quy định của giảng viên (giáo trình gợi ý: báo cáo tối đa 3 trang, phụ lục tối đa 3 trang) | | |
+
+## Thư mục lưu dữ liệu & bài làm
+
+Mỗi thành viên có một thư mục riêng để tải dữ liệu, code, hình ảnh và tài liệu lên:
+
+| Khu vực / Thành viên | Thư mục | Nội dung chính |
+| :--- | :--- | :--- |
+| Dữ liệu chung | [`du-lieu-chung/`](./du-lieu-chung/) | Dữ liệu thô, dữ liệu đã làm sạch, file dùng chung |
+| Thư | [`thanh-vien/Thu/`](./thanh-vien/Thu/) | Bối cảnh & tổng quan, Vai trò & động cơ, S – Câu hỏi |
+| Huy | [`thanh-vien/Huy/`](./thanh-vien/Huy/) | O – Dữ liệu, chạy Power BI |
+| Thảo | [`thanh-vien/Thao/`](./thanh-vien/Thao/) | A - Phân tích mô tả, Tổng hợp báo cáo |
+| Hùng | [`thanh-vien/Hung/`](./thanh-vien/Hung/) | A - Phân tích chuẩn đoán, Hướng phát triển |
+| Tuấn | [`thanh-vien/Tuan/`](./thanh-vien/Tuan/) | A - Phân tích dự đoán, R – Kết quả |
+| Kiệt | [`thanh-vien/Kiet/`](./thanh-vien/Kiet/) | A - Phân tích đề xuất, R – Kết quả |
+
+### Hướng dẫn tải file lên cho thành viên
+1. Mở thư mục của bạn ở bảng trên.
+2. Bấm **Add file** → **Upload files**, chọn file từ máy rồi bấm **Commit changes**.
+3. *(Lưu ý cho chủ repo)*: Để các thành viên khác tự upload trực tiếp lên nhánh `main`, cần thêm tài khoản GitHub của mọi người vào **Settings → Collaborators** (nếu không mọi người vẫn có thể fork và tạo Pull Request).
