@@ -1,0 +1,162 @@
+// =====================================================================
+// HHTQD - Nhom 08 - Muc IV: Phan tich mo ta
+// Cac measure va bang tinh DAX dung trong dashboard.
+// Bang du lieu: Sales_Descriptive (tao tu power_query_sales_descriptive.m)
+//
+// Cach dung:
+//   - Measure:     Modeling > New measure, dan tung cong thuc.
+//   - Bang tinh:   Modeling > New table, dan cong thuc bang.
+// =====================================================================
+
+
+// ---------------------------------------------------------------------
+// 4.1 KPI tong quan  (the Card / Multi-row card)
+// ---------------------------------------------------------------------
+Total Revenue = SUM ( Sales_Descriptive[LineAmountGBP] )
+
+Total Orders = DISTINCTCOUNT ( Sales_Descriptive[Invoice] )
+
+Total Customers = DISTINCTCOUNT ( Sales_Descriptive[CustomerID] )
+
+AOV = DIVIDE ( [Total Revenue], [Total Orders] )
+
+Total Quantity = SUM ( Sales_Descriptive[Quantity] )
+
+Row Count = COUNTROWS ( Sales_Descriptive )
+
+
+// ---------------------------------------------------------------------
+// 4.2 Bang thong ke mo ta  (New table -> dua vao visual Table)
+// ---------------------------------------------------------------------
+Descriptive_Stats =
+UNION (
+    ROW (
+        "Bien", "Quantity",
+        "Mean", AVERAGE ( Sales_Descriptive[Quantity] ),
+        "Std", STDEV.S ( Sales_Descriptive[Quantity] ),
+        "Min", MIN ( Sales_Descriptive[Quantity] ),
+        "Q1", PERCENTILE.INC ( Sales_Descriptive[Quantity], 0.25 ),
+        "Median", MEDIAN ( Sales_Descriptive[Quantity] ),
+        "Q3", PERCENTILE.INC ( Sales_Descriptive[Quantity], 0.75 ),
+        "Max", MAX ( Sales_Descriptive[Quantity] )
+    ),
+    ROW (
+        "Bien", "Price (GBP)",
+        "Mean", AVERAGE ( Sales_Descriptive[Price] ),
+        "Std", STDEV.S ( Sales_Descriptive[Price] ),
+        "Min", MIN ( Sales_Descriptive[Price] ),
+        "Q1", PERCENTILE.INC ( Sales_Descriptive[Price], 0.25 ),
+        "Median", MEDIAN ( Sales_Descriptive[Price] ),
+        "Q3", PERCENTILE.INC ( Sales_Descriptive[Price], 0.75 ),
+        "Max", MAX ( Sales_Descriptive[Price] )
+    ),
+    ROW (
+        "Bien", "LineAmountGBP",
+        "Mean", AVERAGE ( Sales_Descriptive[LineAmountGBP] ),
+        "Std", STDEV.S ( Sales_Descriptive[LineAmountGBP] ),
+        "Min", MIN ( Sales_Descriptive[LineAmountGBP] ),
+        "Q1", PERCENTILE.INC ( Sales_Descriptive[LineAmountGBP], 0.25 ),
+        "Median", MEDIAN ( Sales_Descriptive[LineAmountGBP] ),
+        "Q3", PERCENTILE.INC ( Sales_Descriptive[LineAmountGBP], 0.75 ),
+        "Max", MAX ( Sales_Descriptive[LineAmountGBP] )
+    )
+)
+
+
+// ---------------------------------------------------------------------
+// 4.3 Xu huong theo thoi gian
+//   - Line chart: truc X = Sales_Descriptive[YearMonth], gia tri = [Total Revenue]
+//   - Column chart: truc X = Sales_Descriptive[Hour],    gia tri = [Total Orders]
+//   (khong can measure rieng)
+// ---------------------------------------------------------------------
+
+
+// ---------------------------------------------------------------------
+// 4.4 Pareto san pham
+//   Visual: Line and clustered column chart
+//     truc X = Sales_Descriptive[Description]
+//     cot    = [Product Revenue]
+//     duong  = [Pareto Cumulative %]
+//     Filter visual: Description -> Top N = 20 theo [Product Revenue]
+//   % tich luy tinh tren TOAN BO san pham (khong chi top 20).
+// ---------------------------------------------------------------------
+Product Revenue =
+CALCULATE ( [Total Revenue], Sales_Descriptive[IsNonProduct] = FALSE () )
+
+Pareto Cumulative % =
+VAR CurRev = [Product Revenue]
+VAR AllProducts =
+    CALCULATETABLE (
+        ADDCOLUMNS ( VALUES ( Sales_Descriptive[Description] ), "@rev", [Product Revenue] ),
+        ALL ( Sales_Descriptive[Description] )
+    )
+VAR CumRev = SUMX ( FILTER ( AllProducts, [@rev] >= CurRev ), [@rev] )
+VAR TotalRev = SUMX ( AllProducts, [@rev] )
+RETURN
+    DIVIDE ( CumRev, TotalRev )
+
+// Ty le so ma san pham can de dat 80% doanh thu (dung de kiem tra quy tac 80/20)
+Share of Products for 80% Revenue =
+VAR P =
+    CALCULATETABLE (
+        ADDCOLUMNS ( VALUES ( Sales_Descriptive[StockCode] ), "@rev", [Total Revenue] ),
+        ALL ( Sales_Descriptive ),
+        Sales_Descriptive[IsNonProduct] = FALSE ()
+    )
+VAR TotalRev = SUMX ( P, [@rev] )
+VAR Ranked =
+    ADDCOLUMNS ( P, "@cum", VAR r = [@rev] RETURN SUMX ( FILTER ( P, [@rev] >= r ), [@rev] ) )
+VAR N80 = COUNTROWS ( FILTER ( Ranked, [@cum] <= 0.8 * TotalRev ) ) + 1
+RETURN
+    DIVIDE ( N80, COUNTROWS ( P ) )
+
+
+// ---------------------------------------------------------------------
+// 4.5 Phan khuc RFM  (New table)
+//   Ngay tham chieu = ngay giao dich cuoi cung + 1.
+//   Diem 1-5 theo ngu phan vi (xep hang); R cang gan cang cao diem.
+//   Visual: Column chart, truc X = RFM[Segment], gia tri = Count of CustomerID
+// ---------------------------------------------------------------------
+RFM =
+VAR RefDate = MAX ( Sales_Descriptive[InvoiceDay] ) + 1
+VAR Base =
+    ADDCOLUMNS (
+        VALUES ( Sales_Descriptive[CustomerID] ),
+        "Recency", DATEDIFF ( CALCULATE ( MAX ( Sales_Descriptive[InvoiceDay] ) ), RefDate, DAY ),
+        "Frequency", CALCULATE ( DISTINCTCOUNT ( Sales_Descriptive[Invoice] ) ),
+        "Monetary", CALCULATE ( SUM ( Sales_Descriptive[LineAmountGBP] ) )
+    )
+VAR N = COUNTROWS ( Base )
+VAR Scored =
+    ADDCOLUMNS (
+        Base,
+        "R_Score", 5 - INT ( ( RANKX ( Base, [Recency], , ASC, SKIP ) - 1 ) * 5 / N ),
+        "F_Score", 1 + INT ( ( RANKX ( Base, [Frequency], , ASC, SKIP ) - 1 ) * 5 / N ),
+        "M_Score", 1 + INT ( ( RANKX ( Base, [Monetary], , ASC, SKIP ) - 1 ) * 5 / N )
+    )
+RETURN
+    ADDCOLUMNS (
+        Scored,
+        "Segment",
+            SWITCH (
+                TRUE (),
+                [R_Score] >= 4 && [F_Score] >= 4 && [M_Score] >= 4, "VIP",
+                [R_Score] >= 3 && [F_Score] >= 3, "Trung thanh",
+                [R_Score] >= 4 && [F_Score] <= 2, "Tiem nang",
+                [R_Score] <= 2 && [F_Score] >= 3, "Co nguy co roi bo",
+                [R_Score] <= 2 && [F_Score] <= 2, "Da roi bo / Ngu dong",
+                "Can chu y"
+            )
+    )
+
+
+// ---------------------------------------------------------------------
+// 4.6 Doanh thu theo quoc gia
+//   Visual: Bar chart, truc Y = Sales_Descriptive[Country], gia tri = [Total Revenue]
+//   Filter visual: Country -> Top N = 10 theo [Total Revenue]
+// ---------------------------------------------------------------------
+UK Revenue Share =
+DIVIDE (
+    CALCULATE ( [Total Revenue], Sales_Descriptive[Country] = "United Kingdom" ),
+    CALCULATE ( [Total Revenue], ALL ( Sales_Descriptive[Country] ) )
+)
