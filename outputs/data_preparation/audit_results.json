@@ -1,0 +1,1252 @@
+{
+  "timestamp": "2026-10-16T15:32:59.214241+07:00",
+  "files": {
+    "online_retail_II.csv": "32569A66F3842A82B0D8C4D63B263C5D98A76BDE5D1F65C6C01BF457E541D3A9",
+    "Online_Retail_II_LamSach.pbix": "371FC1B06C819384850B94F585D1F9B29FEC7270A25B0CB6572517FE041FB68D"
+  },
+  "checks": [
+    {
+      "check": "Saved PBIX archive integrity",
+      "pass": true
+    },
+    {
+      "check": "Source SHA256 unchanged from preparation",
+      "pass": true
+    },
+    {
+      "check": "Quantity values are exact integers",
+      "pass": true
+    },
+    {
+      "check": "Price source precision at most 3 decimals",
+      "pass": true
+    },
+    {
+      "check": "online_retail_II: row count",
+      "pass": true,
+      "detail": {
+        "actual": 1067371,
+        "expected": 1067371
+      }
+    },
+    {
+      "check": "online_retail_II: 22 expected columns",
+      "pass": true
+    },
+    {
+      "check": "online_retail_II: SourceRowID unique and exact coverage",
+      "pass": true
+    },
+    {
+      "check": "online_retail_II: InvoiceDate serial decoding drift below 1 microsecond",
+      "pass": true
+    },
+    {
+      "check": "online_retail_II: InvoiceDay serial decoding drift below 1 microsecond",
+      "pass": true
+    },
+    {
+      "check": "online_retail_II: exact text casing and all cell values",
+      "pass": false,
+      "detail": {
+        "mismatched_cells": 5257
+      }
+    },
+    {
+      "check": "online_retail_II: all cell values allowing Power BI case-insensitive text storage",
+      "pass": true,
+      "detail": {
+        "mismatched_cells_excluding_casing": 0
+      }
+    },
+    {
+      "check": "online_retail_II: numbers dates and flags all match",
+      "pass": true
+    },
+    {
+      "check": "Retail_Sales: row count",
+      "pass": true,
+      "detail": {
+        "actual": 1007913,
+        "expected": 1007913
+      }
+    },
+    {
+      "check": "Retail_Sales: 22 expected columns",
+      "pass": true
+    },
+    {
+      "check": "Retail_Sales: SourceRowID unique and exact coverage",
+      "pass": true
+    },
+    {
+      "check": "Retail_Sales: InvoiceDate serial decoding drift below 1 microsecond",
+      "pass": true
+    },
+    {
+      "check": "Retail_Sales: InvoiceDay serial decoding drift below 1 microsecond",
+      "pass": true
+    },
+    {
+      "check": "Retail_Sales: exact text casing and all cell values",
+      "pass": false,
+      "detail": {
+        "mismatched_cells": 4896
+      }
+    },
+    {
+      "check": "Retail_Sales: all cell values allowing Power BI case-insensitive text storage",
+      "pass": true,
+      "detail": {
+        "mismatched_cells_excluding_casing": 0
+      }
+    },
+    {
+      "check": "Retail_Sales: numbers dates and flags all match",
+      "pass": true
+    },
+    {
+      "check": "All 16 audit metrics reconcile",
+      "pass": true
+    },
+    {
+      "check": "Exclusion waterfall reconciles without overlap",
+      "pass": true
+    },
+    {
+      "check": "online_retail_II: saved M matches supporting query",
+      "pass": true
+    },
+    {
+      "check": "Retail_Sales: saved M filters only IsValidSale",
+      "pass": true
+    },
+    {
+      "check": "Data_Quality: saved M matches supporting query",
+      "pass": true
+    },
+    {
+      "check": "online_retail_II.csv: unchanged during audit",
+      "pass": true
+    },
+    {
+      "check": "Online_Retail_II_LamSach.pbix: unchanged during audit",
+      "pass": true
+    }
+  ],
+  "column_comparisons": {
+    "online_retail_II": [
+      {
+        "column": "Invoice",
+        "mismatched_rows": 0
+      },
+      {
+        "column": "StockCode",
+        "mismatched_rows": 5159,
+        "examples": [
+          {
+            "SourceRowID": 2534,
+            "source_expected": "72349b",
+            "pbix": "72349B"
+          },
+          {
+            "SourceRowID": 2536,
+            "source_expected": "72807c",
+            "pbix": "72807C"
+          },
+          {
+            "SourceRowID": 2551,
+            "source_expected": "85114b",
+            "pbix": "85114B"
+          },
+          {
+            "SourceRowID": 2553,
+            "source_expected": "18096c",
+            "pbix": "18096C"
+          },
+          {
+            "SourceRowID": 2569,
+            "source_expected": "85014b",
+            "pbix": "85014B"
+          },
+          {
+            "SourceRowID": 2570,
+            "source_expected": "85132a",
+            "pbix": "85132A"
+          },
+          {
+            "SourceRowID": 2577,
+            "source_expected": "48173c",
+            "pbix": "48173C"
+          },
+          {
+            "SourceRowID": 2578,
+            "source_expected": "72807c",
+            "pbix": "72807C"
+          }
+        ],
+        "mismatch_after_casefold": 0,
+        "mismatch_after_trim_casefold": 0
+      },
+      {
+        "column": "Description",
+        "mismatched_rows": 98,
+        "examples": [
+          {
+            "SourceRowID": 73137,
+            "source_expected": "Damages",
+            "pbix": "damages"
+          },
+          {
+            "SourceRowID": 117965,
+            "source_expected": "MISSING",
+            "pbix": "missing"
+          },
+          {
+            "SourceRowID": 119363,
+            "source_expected": "MISSING",
+            "pbix": "missing"
+          },
+          {
+            "SourceRowID": 191989,
+            "source_expected": "SET Of 6 SOLDIER SKITTLES",
+            "pbix": "SET OF 6 SOLDIER SKITTLES"
+          },
+          {
+            "SourceRowID": 203449,
+            "source_expected": "Damaged",
+            "pbix": "damaged"
+          },
+          {
+            "SourceRowID": 204917,
+            "source_expected": "Found",
+            "pbix": "found"
+          },
+          {
+            "SourceRowID": 209840,
+            "source_expected": "SET Of 6 SOLDIER SKITTLES",
+            "pbix": "SET OF 6 SOLDIER SKITTLES"
+          },
+          {
+            "SourceRowID": 229669,
+            "source_expected": "dotcom",
+            "pbix": "Dotcom"
+          }
+        ],
+        "mismatch_after_casefold": 0,
+        "mismatch_after_trim_casefold": 0
+      },
+      {
+        "column": "Quantity",
+        "mismatched_rows": 0
+      },
+      {
+        "column": "InvoiceDate",
+        "mismatched_rows": 0,
+        "max_decoder_datetime_drift_ns": 307
+      },
+      {
+        "column": "Price",
+        "mismatched_rows": 0
+      },
+      {
+        "column": "Customer ID",
+        "mismatched_rows": 0
+      },
+      {
+        "column": "Country",
+        "mismatched_rows": 0
+      },
+      {
+        "column": "SourceRowID",
+        "mismatched_rows": 0
+      },
+      {
+        "column": "IsExactDuplicate",
+        "mismatched_rows": 0
+      },
+      {
+        "column": "IsCancellation",
+        "mismatched_rows": 0
+      },
+      {
+        "column": "MissingCustomerID",
+        "mismatched_rows": 0
+      },
+      {
+        "column": "MissingDescription",
+        "mismatched_rows": 0
+      },
+      {
+        "column": "NonPositivePrice",
+        "mismatched_rows": 0
+      },
+      {
+        "column": "TransactionType",
+        "mismatched_rows": 0
+      },
+      {
+        "column": "IsValidSale",
+        "mismatched_rows": 0
+      },
+      {
+        "column": "IsCustomerAnalysisReady",
+        "mismatched_rows": 0
+      },
+      {
+        "column": "LineAmountGBP",
+        "mismatched_rows": 0
+      },
+      {
+        "column": "InvoiceDay",
+        "mismatched_rows": 0,
+        "max_decoder_datetime_drift_ns": 0
+      },
+      {
+        "column": "Year",
+        "mismatched_rows": 0
+      },
+      {
+        "column": "MonthNumber",
+        "mismatched_rows": 0
+      },
+      {
+        "column": "YearMonth",
+        "mismatched_rows": 0
+      }
+    ],
+    "Retail_Sales": [
+      {
+        "column": "Invoice",
+        "mismatched_rows": 0
+      },
+      {
+        "column": "StockCode",
+        "mismatched_rows": 4893,
+        "examples": [
+          {
+            "SourceRowID": 2534,
+            "source_expected": "72349b",
+            "pbix": "72349B"
+          },
+          {
+            "SourceRowID": 2536,
+            "source_expected": "72807c",
+            "pbix": "72807C"
+          },
+          {
+            "SourceRowID": 2551,
+            "source_expected": "85114b",
+            "pbix": "85114B"
+          },
+          {
+            "SourceRowID": 2553,
+            "source_expected": "18096c",
+            "pbix": "18096C"
+          },
+          {
+            "SourceRowID": 2569,
+            "source_expected": "85014b",
+            "pbix": "85014B"
+          },
+          {
+            "SourceRowID": 2570,
+            "source_expected": "85132a",
+            "pbix": "85132A"
+          },
+          {
+            "SourceRowID": 2577,
+            "source_expected": "48173c",
+            "pbix": "48173C"
+          },
+          {
+            "SourceRowID": 2578,
+            "source_expected": "72807c",
+            "pbix": "72807C"
+          }
+        ],
+        "mismatch_after_casefold": 0,
+        "mismatch_after_trim_casefold": 0
+      },
+      {
+        "column": "Description",
+        "mismatched_rows": 3,
+        "examples": [
+          {
+            "SourceRowID": 191989,
+            "source_expected": "SET Of 6 SOLDIER SKITTLES",
+            "pbix": "SET OF 6 SOLDIER SKITTLES"
+          },
+          {
+            "SourceRowID": 209840,
+            "source_expected": "SET Of 6 SOLDIER SKITTLES",
+            "pbix": "SET OF 6 SOLDIER SKITTLES"
+          },
+          {
+            "SourceRowID": 244673,
+            "source_expected": "SET Of 6 SOLDIER SKITTLES",
+            "pbix": "SET OF 6 SOLDIER SKITTLES"
+          }
+        ],
+        "mismatch_after_casefold": 0,
+        "mismatch_after_trim_casefold": 0
+      },
+      {
+        "column": "Quantity",
+        "mismatched_rows": 0
+      },
+      {
+        "column": "InvoiceDate",
+        "mismatched_rows": 0,
+        "max_decoder_datetime_drift_ns": 307
+      },
+      {
+        "column": "Price",
+        "mismatched_rows": 0
+      },
+      {
+        "column": "Customer ID",
+        "mismatched_rows": 0
+      },
+      {
+        "column": "Country",
+        "mismatched_rows": 0
+      },
+      {
+        "column": "SourceRowID",
+        "mismatched_rows": 0
+      },
+      {
+        "column": "IsExactDuplicate",
+        "mismatched_rows": 0
+      },
+      {
+        "column": "IsCancellation",
+        "mismatched_rows": 0
+      },
+      {
+        "column": "MissingCustomerID",
+        "mismatched_rows": 0
+      },
+      {
+        "column": "MissingDescription",
+        "mismatched_rows": 0
+      },
+      {
+        "column": "NonPositivePrice",
+        "mismatched_rows": 0
+      },
+      {
+        "column": "TransactionType",
+        "mismatched_rows": 0
+      },
+      {
+        "column": "IsValidSale",
+        "mismatched_rows": 0
+      },
+      {
+        "column": "IsCustomerAnalysisReady",
+        "mismatched_rows": 0
+      },
+      {
+        "column": "LineAmountGBP",
+        "mismatched_rows": 0
+      },
+      {
+        "column": "InvoiceDay",
+        "mismatched_rows": 0,
+        "max_decoder_datetime_drift_ns": 0
+      },
+      {
+        "column": "Year",
+        "mismatched_rows": 0
+      },
+      {
+        "column": "MonthNumber",
+        "mismatched_rows": 0
+      },
+      {
+        "column": "YearMonth",
+        "mismatched_rows": 0
+      }
+    ]
+  },
+  "observations": {
+    "remaining_missing_descriptions_in_sales": 0,
+    "remaining_missing_customer_ids_in_sales": 228488,
+    "raw_duplicates_after_cleaning_8_original_columns": 34335,
+    "additional_duplicate_excess_in_valid_sales_after_normalizing_text": 0,
+    "additional_normalized_duplicate_amount_gbp": "0",
+    "additional_duplicate_excess_in_sales_after_casefold": 0,
+    "special_stock_codes_in_sales": [
+      {
+        "StockCode": "ADJUST",
+        "rows": 36,
+        "amount_milli": 8897930
+      },
+      {
+        "StockCode": "ADJUST2",
+        "rows": 3,
+        "amount_milli": 731050
+      },
+      {
+        "StockCode": "AMAZONFEE",
+        "rows": 3,
+        "amount_milli": 20467800
+      },
+      {
+        "StockCode": "B",
+        "rows": 1,
+        "amount_milli": 11062060
+      },
+      {
+        "StockCode": "BANK CHARGES",
+        "rows": 34,
+        "amount_milli": 519241
+      },
+      {
+        "StockCode": "C2",
+        "rows": 267,
+        "amount_milli": 13426000
+      },
+      {
+        "StockCode": "D",
+        "rows": 5,
+        "amount_milli": 397890
+      },
+      {
+        "StockCode": "DCGS0003",
+        "rows": 13,
+        "amount_milli": 32590
+      },
+      {
+        "StockCode": "DCGS0004",
+        "rows": 4,
+        "amount_milli": 67940
+      },
+      {
+        "StockCode": "DCGS0037",
+        "rows": 1,
+        "amount_milli": 12720
+      },
+      {
+        "StockCode": "DCGS0041",
+        "rows": 1,
+        "amount_milli": 5060
+      },
+      {
+        "StockCode": "DCGS0044",
+        "rows": 1,
+        "amount_milli": 2570
+      },
+      {
+        "StockCode": "DCGS0058",
+        "rows": 30,
+        "amount_milli": 34820
+      },
+      {
+        "StockCode": "DCGS0062",
+        "rows": 1,
+        "amount_milli": 2510
+      },
+      {
+        "StockCode": "DCGS0066N",
+        "rows": 2,
+        "amount_milli": 17300
+      },
+      {
+        "StockCode": "DCGS0068",
+        "rows": 2,
+        "amount_milli": 17120
+      },
+      {
+        "StockCode": "DCGS0069",
+        "rows": 5,
+        "amount_milli": 80310
+      },
+      {
+        "StockCode": "DCGS0070",
+        "rows": 2,
+        "amount_milli": 25440
+      },
+      {
+        "StockCode": "DCGS0072",
+        "rows": 3,
+        "amount_milli": 20680
+      },
+      {
+        "StockCode": "DCGS0075",
+        "rows": 1,
+        "amount_milli": 12720
+      },
+      {
+        "StockCode": "DCGS0076",
+        "rows": 14,
+        "amount_milli": 275960
+      },
+      {
+        "StockCode": "DCGSSBOY",
+        "rows": 21,
+        "amount_milli": 251350
+      },
+      {
+        "StockCode": "DCGSSGIRL",
+        "rows": 23,
+        "amount_milli": 295630
+      },
+      {
+        "StockCode": "DOT",
+        "rows": 1415,
+        "amount_milli": 309854110
+      },
+      {
+        "StockCode": "M",
+        "rows": 846,
+        "amount_milli": 339226240
+      },
+      {
+        "StockCode": "PADS",
+        "rows": 17,
+        "amount_milli": 17
+      },
+      {
+        "StockCode": "POST",
+        "rows": 1851,
+        "amount_milli": 125682420
+      },
+      {
+        "StockCode": "S",
+        "rows": 3,
+        "amount_milli": 136850
+      },
+      {
+        "StockCode": "SP1002",
+        "rows": 2,
+        "amount_milli": 14750
+      },
+      {
+        "StockCode": "TEST001",
+        "rows": 9,
+        "amount_milli": 225000
+      },
+      {
+        "StockCode": "TEST002",
+        "rows": 1,
+        "amount_milli": 1000
+      },
+      {
+        "StockCode": "gift_0001_10",
+        "rows": 14,
+        "amount_milli": 126210
+      },
+      {
+        "StockCode": "gift_0001_20",
+        "rows": 26,
+        "amount_milli": 471060
+      },
+      {
+        "StockCode": "gift_0001_30",
+        "rows": 24,
+        "amount_milli": 610090
+      },
+      {
+        "StockCode": "gift_0001_40",
+        "rows": 5,
+        "amount_milli": 166090
+      },
+      {
+        "StockCode": "gift_0001_50",
+        "rows": 6,
+        "amount_milli": 253590
+      },
+      {
+        "StockCode": "gift_0001_70",
+        "rows": 1,
+        "amount_milli": 59570
+      },
+      {
+        "StockCode": "gift_0001_80",
+        "rows": 1,
+        "amount_milli": 69560
+      },
+      {
+        "StockCode": "m",
+        "rows": 5,
+        "amount_milli": 15050
+      }
+    ],
+    "valid_sales_quantity_min_max": [
+      1,
+      80995
+    ],
+    "date_range": [
+      "2009-12-01 07:45:00",
+      "2011-12-09 12:50:00"
+    ],
+    "trim_changes": {
+      "Invoice": 0,
+      "StockCode": 1,
+      "Description": 213035,
+      "Quantity": 0,
+      "InvoiceDate": 0,
+      "Price": 0,
+      "Customer ID": 0,
+      "Country": 0
+    },
+    "text_control_char_rows": {
+      "Invoice": 0,
+      "StockCode": 0,
+      "Description": 0,
+      "Quantity": 0,
+      "InvoiceDate": 0,
+      "Price": 0,
+      "Customer ID": 0,
+      "Country": 0
+    },
+    "sales_transaction_type_but_duplicate": 33757,
+    "blank_original_columns_after_cleaning": {
+      "Invoice": 0,
+      "StockCode": 0,
+      "Description": 4382,
+      "Customer ID": 243007,
+      "Country": 0
+    },
+    "monthly_valid_sales": [
+      {
+        "YearMonth": "2009-12",
+        "rows": 43453,
+        "amount_milli": 822483950
+      },
+      {
+        "YearMonth": "2010-01",
+        "rows": 30317,
+        "amount_milli": 651155112
+      },
+      {
+        "YearMonth": "2010-02",
+        "rows": 27952,
+        "amount_milli": 551504726
+      },
+      {
+        "YearMonth": "2010-03",
+        "rows": 39841,
+        "amount_milli": 830915261
+      },
+      {
+        "YearMonth": "2010-04",
+        "rows": 32858,
+        "amount_milli": 678875252
+      },
+      {
+        "YearMonth": "2010-05",
+        "rows": 33383,
+        "amount_milli": 657705500
+      },
+      {
+        "YearMonth": "2010-06",
+        "rows": 38391,
+        "amount_milli": 749537310
+      },
+      {
+        "YearMonth": "2010-07",
+        "rows": 32112,
+        "amount_milli": 648810270
+      },
+      {
+        "YearMonth": "2010-08",
+        "rows": 32109,
+        "amount_milli": 695251910
+      },
+      {
+        "YearMonth": "2010-09",
+        "rows": 40630,
+        "amount_milli": 921696991
+      },
+      {
+        "YearMonth": "2010-10",
+        "rows": 56953,
+        "amount_milli": 1161902220
+      },
+      {
+        "YearMonth": "2010-11",
+        "rows": 75035,
+        "amount_milli": 1464293142
+      },
+      {
+        "YearMonth": "2010-12",
+        "rows": 40991,
+        "amount_milli": 821452730
+      },
+      {
+        "YearMonth": "2011-01",
+        "rows": 34060,
+        "amount_milli": 689811610
+      },
+      {
+        "YearMonth": "2011-02",
+        "rows": 26882,
+        "amount_milli": 522545560
+      },
+      {
+        "YearMonth": "2011-03",
+        "rows": 35497,
+        "amount_milli": 716215260
+      },
+      {
+        "YearMonth": "2011-04",
+        "rows": 28882,
+        "amount_milli": 536968491
+      },
+      {
+        "YearMonth": "2011-05",
+        "rows": 35917,
+        "amount_milli": 769296610
+      },
+      {
+        "YearMonth": "2011-06",
+        "rows": 35716,
+        "amount_milli": 760547010
+      },
+      {
+        "YearMonth": "2011-07",
+        "rows": 38395,
+        "amount_milli": 718076121
+      },
+      {
+        "YearMonth": "2011-08",
+        "rows": 34264,
+        "amount_milli": 757841380
+      },
+      {
+        "YearMonth": "2011-09",
+        "rows": 48900,
+        "amount_milli": 1056435192
+      },
+      {
+        "YearMonth": "2011-10",
+        "rows": 58537,
+        "amount_milli": 1151263730
+      },
+      {
+        "YearMonth": "2011-11",
+        "rows": 82004,
+        "amount_milli": 1503866780
+      },
+      {
+        "YearMonth": "2011-12",
+        "rows": 24834,
+        "amount_milli": 637808330
+      }
+    ],
+    "largest_valid_sales": [
+      {
+        "SourceRowID": 1065883,
+        "Invoice": "581483",
+        "StockCode": "23843",
+        "Quantity": 80995,
+        "Price": 2080,
+        "LineAmountGBP": 168469600
+      },
+      {
+        "SourceRowID": 587081,
+        "Invoice": "541431",
+        "StockCode": "23166",
+        "Quantity": 74215,
+        "Price": 1040,
+        "LineAmountGBP": 77183600
+      },
+      {
+        "SourceRowID": 748133,
+        "Invoice": "556444",
+        "StockCode": "22502",
+        "Quantity": 60,
+        "Price": 649500,
+        "LineAmountGBP": 38970000
+      },
+      {
+        "SourceRowID": 241828,
+        "Invoice": "512771",
+        "StockCode": "M",
+        "Quantity": 1,
+        "Price": 25111090,
+        "LineAmountGBP": 25111090
+      },
+      {
+        "SourceRowID": 432177,
+        "Invoice": "530715",
+        "StockCode": "84347",
+        "Quantity": 9360,
+        "Price": 1690,
+        "LineAmountGBP": 15818400
+      }
+    ],
+    "test_code_rows": [
+      {
+        "SourceRowID": 27995,
+        "Invoice": "491725",
+        "StockCode": "TEST001",
+        "Description": "This is a test product.",
+        "Quantity": 10,
+        "Price": 4500,
+        "LineAmountGBP": 45000
+      },
+      {
+        "SourceRowID": 28252,
+        "Invoice": "491742",
+        "StockCode": "TEST001",
+        "Description": "This is a test product.",
+        "Quantity": 5,
+        "Price": 4500,
+        "LineAmountGBP": 22500
+      },
+      {
+        "SourceRowID": 28255,
+        "Invoice": "491744",
+        "StockCode": "TEST001",
+        "Description": "This is a test product.",
+        "Quantity": 5,
+        "Price": 4500,
+        "LineAmountGBP": 22500
+      },
+      {
+        "SourceRowID": 39399,
+        "Invoice": "492718",
+        "StockCode": "TEST001",
+        "Description": "This is a test product.",
+        "Quantity": 5,
+        "Price": 4500,
+        "LineAmountGBP": 22500
+      },
+      {
+        "SourceRowID": 39412,
+        "Invoice": "492722",
+        "StockCode": "TEST002",
+        "Description": "This is a test product.",
+        "Quantity": 1,
+        "Price": 1000,
+        "LineAmountGBP": 1000
+      },
+      {
+        "SourceRowID": 45229,
+        "Invoice": "493410",
+        "StockCode": "TEST001",
+        "Description": "This is a test product.",
+        "Quantity": 5,
+        "Price": 4500,
+        "LineAmountGBP": 22500
+      },
+      {
+        "SourceRowID": 45231,
+        "Invoice": "493412",
+        "StockCode": "TEST001",
+        "Description": "This is a test product.",
+        "Quantity": 5,
+        "Price": 4500,
+        "LineAmountGBP": 22500
+      },
+      {
+        "SourceRowID": 56118,
+        "Invoice": "494450",
+        "StockCode": "TEST001",
+        "Description": "This is a test product.",
+        "Quantity": 5,
+        "Price": 4500,
+        "LineAmountGBP": 22500
+      },
+      {
+        "SourceRowID": 66085,
+        "Invoice": "495295",
+        "StockCode": "TEST001",
+        "Description": "This is a test product.",
+        "Quantity": 5,
+        "Price": 4500,
+        "LineAmountGBP": 22500
+      },
+      {
+        "SourceRowID": 156018,
+        "Invoice": "504188",
+        "StockCode": "TEST001",
+        "Description": "This is a test product.",
+        "Quantity": 5,
+        "Price": 4500,
+        "LineAmountGBP": 22500
+      }
+    ],
+    "test_code_amount_gbp": "226",
+    "selected_service_adjustment_codes": [
+      {
+        "StockCode": "ADJUST",
+        "rows": 36,
+        "amount_milli": 8897930,
+        "description_examples": [
+          "Adjustment by john on 26/01/2010 16",
+          "Adjustment by john on 26/01/2010 17"
+        ]
+      },
+      {
+        "StockCode": "ADJUST2",
+        "rows": 3,
+        "amount_milli": 731050,
+        "description_examples": [
+          "Adjustment by Peter on Jun 25 2010"
+        ]
+      },
+      {
+        "StockCode": "AMAZONFEE",
+        "rows": 3,
+        "amount_milli": 20467800,
+        "description_examples": [
+          "AMAZON FEE"
+        ]
+      },
+      {
+        "StockCode": "B",
+        "rows": 1,
+        "amount_milli": 11062060,
+        "description_examples": [
+          "Adjust bad debt"
+        ]
+      },
+      {
+        "StockCode": "BANK CHARGES",
+        "rows": 34,
+        "amount_milli": 519241,
+        "description_examples": [
+          "Bank Charges"
+        ]
+      },
+      {
+        "StockCode": "C2",
+        "rows": 267,
+        "amount_milli": 13426000,
+        "description_examples": [
+          "CARRIAGE"
+        ]
+      },
+      {
+        "StockCode": "D",
+        "rows": 5,
+        "amount_milli": 397890,
+        "description_examples": [
+          "Discount"
+        ]
+      },
+      {
+        "StockCode": "DOT",
+        "rows": 1415,
+        "amount_milli": 309854110,
+        "description_examples": [
+          "DOTCOM POSTAGE"
+        ]
+      },
+      {
+        "StockCode": "M",
+        "rows": 851,
+        "amount_milli": 339241290,
+        "description_examples": [
+          "Manual"
+        ]
+      },
+      {
+        "StockCode": "POST",
+        "rows": 1851,
+        "amount_milli": 125682420,
+        "description_examples": [
+          "POSTAGE"
+        ]
+      },
+      {
+        "StockCode": "S",
+        "rows": 3,
+        "amount_milli": 136850,
+        "description_examples": [
+          "SAMPLES"
+        ]
+      }
+    ],
+    "selected_service_adjustment_row_count": 4469,
+    "selected_service_adjustment_amount_gbp": "830416.641",
+    "top_two_sales_with_negative_counterparts": [
+      {
+        "positive_source_row_id": 1065883,
+        "positive_invoice": "581483",
+        "positive_amount_gbp": "168469.6",
+        "matching_negative_rows": [
+          {
+            "SourceRowID": 1065884,
+            "Invoice": "C581484",
+            "InvoiceDate": "2011-12-09 09:27:00",
+            "Quantity": -80995,
+            "LineAmountGBP": -168469600
+          }
+        ]
+      },
+      {
+        "positive_source_row_id": 587081,
+        "positive_invoice": "541431",
+        "positive_amount_gbp": "77183.6",
+        "matching_negative_rows": [
+          {
+            "SourceRowID": 587086,
+            "Invoice": "C541433",
+            "InvoiceDate": "2011-01-18 10:17:00",
+            "Quantity": -74215,
+            "LineAmountGBP": -77183600
+          }
+        ]
+      }
+    ],
+    "datetime_comparison_note": "PBIX decoder exposes submicrosecond binary serial conversion drift; date/time compared to nearest second, matching the source precision."
+  },
+  "model_tables": [
+    "Data_Quality",
+    "DateTableTemplate_47969958-db6f-4e35-966e-1e4f4e9f8750",
+    "LocalDateTable_5152a1bf-8842-4241-a1c0-8d8c099673ea",
+    "LocalDateTable_872657d8-0377-4163-9ca0-10f537aa2001",
+    "LocalDateTable_94c8b41b-5974-4b9f-9704-7a0cd322347e",
+    "LocalDateTable_c9f60985-0fd6-4f4b-81d2-9ff43c7456a2",
+    "Retail_Sales",
+    "online_retail_II"
+  ],
+  "metric_reconciliation": [
+    {
+      "metric": "Source rows retained",
+      "expected": "1067371",
+      "actual": "1067371.0",
+      "difference": "0.0",
+      "pass": true
+    },
+    {
+      "metric": "Exact duplicate excess (all 8 source columns)",
+      "expected": "34335",
+      "actual": "34335.0",
+      "difference": "0.0",
+      "pass": true
+    },
+    {
+      "metric": "Rows after excluding exact duplicate excess",
+      "expected": "1033036",
+      "actual": "1033036.0",
+      "difference": "0.0",
+      "pass": true
+    },
+    {
+      "metric": "Missing Customer ID",
+      "expected": "243007",
+      "actual": "243007.0",
+      "difference": "0.0",
+      "pass": true
+    },
+    {
+      "metric": "Missing Description",
+      "expected": "4382",
+      "actual": "4382.0",
+      "difference": "0.0",
+      "pass": true
+    },
+    {
+      "metric": "Cancellation rows (Invoice begins C)",
+      "expected": "19494",
+      "actual": "19494.0",
+      "difference": "0.0",
+      "pass": true
+    },
+    {
+      "metric": "Negative quantity rows",
+      "expected": "22950",
+      "actual": "22950.0",
+      "difference": "0.0",
+      "pass": true
+    },
+    {
+      "metric": "Zero quantity rows",
+      "expected": "0",
+      "actual": "0.0",
+      "difference": "0.0",
+      "pass": true
+    },
+    {
+      "metric": "Negative price rows",
+      "expected": "5",
+      "actual": "5.0",
+      "difference": "0.0",
+      "pass": true
+    },
+    {
+      "metric": "Zero price rows",
+      "expected": "6202",
+      "actual": "6202.0",
+      "difference": "0.0",
+      "pass": true
+    },
+    {
+      "metric": "Valid positive sales rows (deduplicated)",
+      "expected": "1007913",
+      "actual": "1007913.0",
+      "difference": "0.0",
+      "pass": true
+    },
+    {
+      "metric": "Customer analysis rows (deduplicated)",
+      "expected": "779425",
+      "actual": "779425.0",
+      "difference": "0.0",
+      "pass": true
+    },
+    {
+      "metric": "Valid sales without Customer ID",
+      "expected": "228488",
+      "actual": "228488.0",
+      "difference": "0.0",
+      "pass": true
+    },
+    {
+      "metric": "Signed line amount GBP (all source rows)",
+      "expected": "19287250.568",
+      "actual": "19287250.567992333",
+      "difference": "-0.000007667",
+      "pass": true
+    },
+    {
+      "metric": "Signed line amount GBP (deduplicated)",
+      "expected": "18855533.698",
+      "actual": "18855533.697996743",
+      "difference": "-0.000003257",
+      "pass": true
+    },
+    {
+      "metric": "Positive sales amount GBP (deduplicated)",
+      "expected": "20476260.448",
+      "actual": "20476260.44798465",
+      "difference": "-0.00001535",
+      "pass": true
+    }
+  ],
+  "waterfall": [
+    {
+      "reason": "Exact duplicate excess",
+      "removed_rows": 34335,
+      "signed_amount_gbp": "431716.87"
+    },
+    {
+      "reason": "Cancellation",
+      "removed_rows": 19104,
+      "signed_amount_gbp": "-1462050.61"
+    },
+    {
+      "reason": "Non-positive quantity",
+      "removed_rows": 3393,
+      "signed_amount_gbp": "0"
+    },
+    {
+      "reason": "Non-positive price",
+      "removed_rows": 2626,
+      "signed_amount_gbp": "-158676.14"
+    }
+  ],
+  "business_scope": "Positive invoice lines under documented rules, not merchandise-only or net realized revenue.",
+  "passed_checks": 25,
+  "failed_checks": 2,
+  "unexpected_failed_checks": [],
+  "audit_conclusion": "Values and rules reconcile; text casing differs and business-scope issues require disclosure."
+}

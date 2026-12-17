@@ -1,0 +1,22 @@
+KPI_SKU_UK =
+VAR UK = FILTER ( ALL ( Retail_Sales ), Retail_Sales[Country] = "United Kingdom" )
+VAR P0 = FILTER ( UK, Retail_Sales[InvoiceDate] >= DATE ( 2009, 12, 1 ) && Retail_Sales[InvoiceDate] < DATE ( 2010, 12, 1 ) )
+VAR P1 = FILTER ( UK, Retail_Sales[InvoiceDate] >= DATE ( 2010, 12, 1 ) && Retail_Sales[InvoiceDate] < DATE ( 2011, 12, 1 ) )
+VAR U0 = SUMMARIZE ( P0, Retail_Sales[Invoice], Retail_Sales[StockCode] )
+VAR U1 = SUMMARIZE ( P1, Retail_Sales[Invoice], Retail_Sales[StockCode] )
+VAR UA = SUMMARIZE ( UK, Retail_Sales[Invoice], Retail_Sales[StockCode] )
+VAR G0 = GROUPBY ( U0, Retail_Sales[Invoice], "SKUCount", COUNTX ( CURRENTGROUP (), 1 ) )
+VAR G1 = GROUPBY ( U1, Retail_Sales[Invoice], "SKUCount", COUNTX ( CURRENTGROUP (), 1 ) )
+VAR GA = GROUPBY ( UA, Retail_Sales[Invoice], "SKUCount", COUNTX ( CURRENTGROUP (), 1 ) )
+VAR N0 = COUNTROWS ( G0 )
+VAR N1 = COUNTROWS ( G1 )
+VAR NA = COUNTROWS ( GA )
+VAR S0 = COUNTROWS ( FILTER ( G0, [SKUCount] >= 1 && [SKUCount] <= 3 ) )
+VAR S1 = COUNTROWS ( FILTER ( G1, [SKUCount] >= 1 && [SKUCount] <= 3 ) )
+VAR SA = COUNTROWS ( FILTER ( GA, [SKUCount] >= 1 && [SKUCount] <= 3 ) )
+RETURN
+    UNION (
+        ROW ( "Ky", "12/2009 - 11/2010", "Hoa don UK", N0, "Hoa don 1 SKU", COUNTROWS ( FILTER ( G0, [SKUCount] = 1 ) ), "Hoa don 2 SKU", COUNTROWS ( FILTER ( G0, [SKUCount] = 2 ) ), "Hoa don 3 SKU", COUNTROWS ( FILTER ( G0, [SKUCount] = 3 ) ), "Hoa don 1-3 SKU", S0, "Ty trong 1-3 SKU", DIVIDE ( S0, N0 ) ),
+        ROW ( "Ky", "12/2010 - 11/2011", "Hoa don UK", N1, "Hoa don 1 SKU", COUNTROWS ( FILTER ( G1, [SKUCount] = 1 ) ), "Hoa don 2 SKU", COUNTROWS ( FILTER ( G1, [SKUCount] = 2 ) ), "Hoa don 3 SKU", COUNTROWS ( FILTER ( G1, [SKUCount] = 3 ) ), "Hoa don 1-3 SKU", S1, "Ty trong 1-3 SKU", DIVIDE ( S1, N1 ) ),
+        ROW ( "Ky", "Toan bo du lieu (2009-2011)", "Hoa don UK", NA, "Hoa don 1 SKU", COUNTROWS ( FILTER ( GA, [SKUCount] = 1 ) ), "Hoa don 2 SKU", COUNTROWS ( FILTER ( GA, [SKUCount] = 2 ) ), "Hoa don 3 SKU", COUNTROWS ( FILTER ( GA, [SKUCount] = 3 ) ), "Hoa don 1-3 SKU", SA, "Ty trong 1-3 SKU", DIVIDE ( SA, NA ) )
+    )

@@ -1,0 +1,10 @@
+# Large CSV data files (> GitHub limits / raw & processed datasets)
+online_retail_II.csv/
+Online_Retail_II_LamSach.csv
+Online_Retail_II_LamSach_Retail_Sales.csv
+
+# Local dependencies & caches
+outputs/data_preparation/audit_deps/
+node_modules/
+__pycache__/
+*.py[cod]

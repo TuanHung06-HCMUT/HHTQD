@@ -1,0 +1,246 @@
+QUÁ TRÌNH CHUẨN BỊ VÀ LÀM SẠCH DỮ LIỆU TRONG POWER BI
+Ngày thực hiện: 16/10/2026 (Asia/Bangkok)
+
+1. MỤC TIÊU
+Chuẩn bị dữ liệu, đánh giá chất lượng dữ liệu, xây dựng biến chuyển đổi và
+ghi lại các giả định để phục vụ phân tích Online Retail II trong Power BI.
+
+2. DỮ LIỆU ĐẦU VÀO
+File: G:\HHTQD\online_retail_II.csv\online_retail_II.csv
+SHA-256 của file nguồn đã kiểm tra:
+32569A66F3842A82B0D8C4D63B263C5D98A76BDE5D1F65C6C01BF457E541D3A9
+CSV gồm 8 cột: Invoice, StockCode, Description, Quantity, InvoiceDate,
+Price, Customer ID, Country. Một dòng là một chi tiết hàng trên hóa đơn.
+Power BI Desktop đang mở báo cáo Untitled và đã nhập bảng online_retail_II.
+Nguồn tham khảo ý nghĩa biến:
+https://archive.ics.uci.edu/dataset/502/online+retail+ii
+Theo mô tả nguồn, mã hóa đơn bắt đầu bằng C biểu thị giao dịch hủy.
+Đơn giá tính bằng bảng Anh (GBP). CSV thực tế dùng tên Price thay vì UnitPrice.
+
+3. KẾT QUẢ KIỂM TRA TOÀN BỘ FILE NGUỒN
+Đã đọc toàn bộ CSV bằng Python để đối chiếu độc lập, không chỉ 1.000 dòng preview.
+- Tổng số dòng: 1.067.371.
+- Số cột gốc: 8.
+- Khoảng thời gian: 01/12/2009 07:45:00 đến 09/12/2011 12:50:00.
+- Thiếu Customer ID: 243.007 dòng.
+- Thiếu Description: 4.382 dòng.
+- Số dòng trùng dư khi so khớp đủ 8 cột gốc: 34.335.
+  Đây là các lần xuất hiện sau lần đầu, không phải số nhóm trùng.
+- Invoice bắt đầu bằng C: 19.494 dòng.
+- Quantity âm: 22.950 dòng; Quantity bằng 0: 0 dòng.
+- Price âm: 5 dòng; Price bằng 0: 6.202 dòng.
+- Không phát hiện giá trị Quantity, Price hoặc InvoiceDate không chuyển được kiểu.
+- Kiểm tra Decimal xác nhận Price có tối đa 3 chữ số thập phân; kiểu tiền
+  4 chữ số thập phân trong Power Query không làm mất độ chính xác nguồn.
+- Có 213.035 Description và 1 StockCode thay đổi nếu bỏ khoảng trắng đầu/cuối.
+- Không có Customer ID chứa phần thập phân khác 0.
+- Tổng Quantity * Price của toàn bộ dòng nguồn: 19.287.250,568 GBP.
+- Có 1.041.670 dòng dương về số lượng và đơn giá, không phải hóa đơn C,
+  trước khi loại phần trùng dư. Giá trị các dòng này: 20.972.594,568 GBP.
+Lưu ý: các nhóm lỗi có thể chồng lấn, không cộng các số lượng lỗi với nhau.
+
+4. QUY TẮC LÀM SẠCH VÀ GIẢ ĐỊNH ĐANG ÁP DỤNG
+- Giữ nguyên file CSV gốc và giữ toàn bộ dòng trong bảng chuẩn hóa để đối chiếu.
+- Tạo SourceRowID theo thứ tự dòng dữ liệu, bắt đầu từ 1 (không tính header).
+- Invoice, StockCode, Customer ID là mã định danh, lưu dạng Text.
+- Quantity là số nguyên; InvoiceDate là Date/Time; Price là số tiền.
+- Đọc CSV UTF-8, dấu phẩy ngăn cột và dấu chấm thập phân (culture en-US).
+- Loại ký tự điều khiển và khoảng trắng đầu/cuối ở các cột văn bản.
+  Chuỗi rỗng sau chuẩn hóa được chuyển thành null.
+- Bỏ hậu tố .0 của Customer ID; không tự tạo hoặc suy đoán mã khách hàng thiếu.
+- Không điền 0 vào giá hoặc số lượng bị thiếu.
+- Không gán tên sản phẩm bằng suy đoán; mô tả thiếu được giữ null và đánh dấu.
+- Không tự đổi tên quốc gia hoặc gộp các nhãn địa lý chưa được xác minh.
+- Nhận diện trùng bằng cả 8 giá trị gốc, không chỉ Invoice/StockCode.
+  Trùng hoàn toàn được đánh dấu IsExactDuplicate; bảng chính vẫn giữ lại.
+  View doanh số dương sử dụng giả định chỉ giữ lần xuất hiện đầu của dòng trùng.
+  Nếu dòng trùng là hai chi tiết mua hàng hợp lệ riêng biệt thì phải xem lại giả định này.
+- Hóa đơn C, số lượng âm, giá âm/bằng 0 được phân loại, không tự đổi dấu hay xóa nguồn.
+- Không tự loại giá trị lớn chỉ vì khác thường: khách bán sỉ có thể mua số lượng lớn.
+- Bảng doanh số dương giữ các đơn thiếu mã khách hàng; phân tích theo khách hàng
+  mới yêu cầu có mã. Tránh làm giảm doanh số tổng chỉ vì thiếu Customer ID.
+- Không coi doanh số dương là doanh thu thuần sau hoàn/hủy.
+- Giữ nguyên thời gian trên nguồn vì chưa có thông tin múi giờ đáng tin cậy.
+- Năm 2009 chỉ có tháng 12; tháng 12/2011 chỉ có dữ liệu đến ngày 09.
+  Cần chọn các kỳ có độ phủ tương đương khi so sánh theo tháng/năm.
+
+5. BIẾN CHUYỂN ĐỔI
+SourceRowID: vị trí dòng để truy vết.
+IsExactDuplicate: lần xuất hiện sau của dòng trùng hoàn toàn trên 8 cột gốc.
+IsCancellation: Invoice bắt đầu C, không phân biệt hoa/thường.
+MissingCustomerID, MissingDescription: cờ thiếu dữ liệu sau chuẩn hóa.
+NonPositivePrice: đơn giá <= 0.
+TransactionType: Sale / Cancellation / Negative quantity or adjustment /
+                 Zero quantity / Non-positive price.
+IsValidSale: không trùng dư, không C, Quantity > 0, Price > 0,
+             có ngày, mã hóa đơn và mã hàng.
+IsCustomerAnalysisReady: IsValidSale và có Customer ID.
+LineAmountGBP = Quantity * Price, giữ nguyên dấu của giao dịch.
+InvoiceDay = phần ngày của InvoiceDate.
+Year, MonthNumber, YearMonth: phục vụ nhóm và sắp xếp theo thời gian.
+
+6. TIẾN ĐỘ THỰC HIỆN
+[ĐÃ XONG] Tìm đúng CSV trong project và kiểm tra toàn bộ file nguồn.
+[ĐÃ XONG] Mở Power Query Editor và kiểm tra các bước nhập dữ liệu hiện có.
+[ĐÃ XONG] Chuẩn bị mã Power Query và quy tắc xử lý trong thư mục
+          outputs\data_preparation.
+[ĐÃ XONG] Nhập truy vấn chuẩn hóa vào bảng online_retail_II.
+          Advanced Editor xác nhận không có lỗi cú pháp. Preview ghi nhận 22 cột.
+[ĐÃ XONG] Tạo truy vấn Retail_Sales và Data_Quality trong Power Query.
+[ĐÃ XONG] Close & Apply hoàn tất, hộp Load đã đóng, không có lỗi tải hiển thị.
+[ĐÃ XONG] Kiểm tra Table view: online_retail_II có 1.067.371 dòng;
+          Retail_Sales có 1.007.913 dòng; Data_Quality có 16 chỉ số.
+[ĐÃ XONG] Toàn bộ số đếm trong Data_Quality khớp kết quả tính độc lập.
+          Ba tổng tiền khớp đến 3 chữ số thập phân của dữ liệu nguồn.
+[ĐÃ XONG] Đặt định dạng GBP (£) cho Price và LineAmountGBP ở cả hai bảng.
+          Đặt định dạng chỉ số kiểm tra để hiển thị tối đa 3 chữ số thập phân.
+[ĐÃ XONG] Đã lưu G:\HHTQD\Online_Retail_II_LamSach.pbix.
+          Power BI hiển thị Last saved ngày 16/10/2026 lúc 15:18.
+          Kích thước file sau lưu: 40.382.641 byte (khoảng 38,5 MiB).
+[ĐÃ XONG] Kiểm tra tính toàn vẹn gói PBIX: PASS; có DataModel và Report.
+[ĐÃ XONG] SHA-256 của CSV gốc sau xử lý khớp mã băm ban đầu: nguồn không đổi.
+
+Ghi nhận xử lý tốc độ:
+- Lượt tải đầu hiển thị Evaluating nhiều phút, chưa báo tải xong.
+- Đã chuẩn bị cách xác định dòng đầu mỗi nhóm trùng bằng SourceRowID nhỏ nhất,
+  sau đó join trên mã dòng để giảm chi phí bảng lồng. Quy tắc trùng không đổi.
+- Truy vấn Data_Quality chỉ buffer 9 cột cần tính thay vì cả 22 cột.
+- Đã nhập cả hai thay đổi tối ưu vào Advanced Editor của Power BI.
+  Trình soạn thảo xác nhận không phát hiện lỗi cú pháp.
+- Công cụ điều khiển bị chặn khi bấm Cancel vì hộp Load nằm trong thành phần
+  msedgewebview2 của Power BI. Đã yêu cầu người dùng bấm Cancel một lần,
+  không chọn Discard changes. Người dùng đã bấm Cancel và đã mở lại Power Query.
+- Lượt tải bản tối ưu vẫn chậm. Đọc thông số tiến trình cho thấy các tiến trình
+  Microsoft.Mashup.Container.NetFX45 chạm khoảng 432 MB bộ nhớ mỗi tiến trình.
+  Đây là mức bộ nhớ mặc định mỗi lượt đánh giá theo tài liệu Microsoft:
+  https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-evaluation-configuration
+- Máy có khoảng 23,8 GB RAM khả dụng tổng thể, khoảng 7,4 GB còn trống tại lúc
+  kiểm tra. Đang chuẩn bị đổi cấu hình Power Query qua giao diện Power BI:
+  giới hạn 2 lượt đánh giá đồng thời, tối đa 2.048 MB/lượt.
+  Chưa thay đổi cấu hình này. Đã đề nghị người dùng bấm Cancel lần nữa.
+- Sau đó lượt tải chuyển sang đọc dữ liệu CSV và có tiến triển. Đã thông báo
+  không cần bấm Cancel nếu chưa bấm. Đang để lượt hiện tại hoàn tất;
+  chưa thay đổi cấu hình bộ nhớ của Power BI.
+
+7. TỆP HỖ TRỢ
+outputs\data_preparation\source_profile.json: số liệu chất lượng nguồn.
+outputs\data_preparation\profile_data.py: mã kiểm tra độc lập.
+outputs\data_preparation\online_retail_II.pq: truy vấn chuẩn hóa và đánh dấu.
+outputs\data_preparation\Retail_Sales.pq: view các dòng bán hàng dương hợp lệ.
+outputs\data_preparation\Data_Quality.pq: bảng chỉ số chất lượng tính khi refresh.
+
+8. GIỚI HẠN KIỂM TRA HIỆN TẠI
+Đã xác nhận dữ liệu tải vào mô hình và các số đếm khớp kiểm tra độc lập.
+Cột Value của Data_Quality là Decimal Number nên tổng có sai số rất nhỏ khi
+hiển thị ở chế độ General. Đã kiểm tra ba tổng tiền khớp khi làm tròn đến
+3 chữ số thập phân, phù hợp độ chính xác nguồn; Price và LineAmountGBP
+trong hai bảng chi tiết là Fixed Decimal Number.
+Các dòng hủy/âm/giá không dương được giữ trong bảng đầy đủ; Retail_Sales chỉ
+là view doanh số dương theo quy tắc đã nêu. Chưa có yêu cầu phân tích nghiệp vụ
+cụ thể như RFM, hồi quy hay dự báo để tự đặt thêm điều kiện loại bỏ dữ liệu.
+
+9. KẾT QUẢ ĐỐI CHIẾU ĐỘC LẬP SAU TẢI
+Các kết quả dưới đây đã được so khớp trực tiếp với Data_Quality sau refresh.
+- Số dòng sau khi bỏ phần trùng dư: 1.033.036.
+- Số dòng doanh số dương hợp lệ sau bỏ trùng dư: 1.007.913.
+- Số dòng đủ điều kiện phân tích khách hàng: 779.425.
+- Số dòng doanh số hợp lệ nhưng thiếu mã khách hàng: 228.488.
+- Tổng giá trị có dấu sau bỏ trùng dư: 18.855.533,698 GBP.
+- Tổng giá trị doanh số dương sau bỏ trùng dư: 20.476.260,448 GBP.
+- 779.425 + 228.488 = 1.007.913 dòng doanh số hợp lệ.
+- 1.033.036 + 34.335 = 1.067.371 dòng nguồn.
+
+10. CÁCH SỬ DỤNG KẾT QUẢ
+- Mở Online_Retail_II_LamSach.pbix trong thư mục G:\HHTQD.
+- Bảng online_retail_II: toàn bộ 1.067.371 dòng sau chuẩn hóa, có cờ chất lượng
+  và SourceRowID để truy vết. Dùng khi cần xem giao dịch hủy/âm và đối chiếu nguồn.
+- Bảng Retail_Sales: 1.007.913 dòng bán hàng dương hợp lệ sau bỏ phần trùng dư.
+  Dùng cho phân tích doanh số dương. Khi phân tích riêng khách hàng, lọc
+  IsCustomerAnalysisReady = True (779.425 dòng).
+- Bảng Data_Quality: 16 chỉ số để kiểm tra số dòng, dữ liệu thiếu, hủy và tổng tiền.
+- Không cộng doanh số từ cả online_retail_II và Retail_Sales vì hai bảng có
+  nhiều dòng cùng nguồn. Chọn bảng/phạm vi phù hợp với câu hỏi phân tích.
+- Refresh sẽ chạy lại Power Query từ đường dẫn CSV gốc. Với hơn một triệu dòng,
+  bước nhóm trùng có thể mất vài phút. Không di chuyển CSV nếu chưa cập nhật Source.
+- Không đổi cấu hình bộ nhớ của Power BI trong lần thực hiện này.
+
+TRẠNG THÁI CUỐI: HOÀN TẤT CHUẨN BỊ VÀ LÀM SẠCH DỮ LIỆU.
+Đã tải, đối chiếu và lưu file PBIX trong folder project; nhật ký TXT đã cập nhật.
+
+11. KIỂM TRA LẠI TỪ CSV VÀ NỘI DUNG PBIX ĐÃ LƯU (16/10/2026)
+Theo yêu cầu kiểm tra lại, đã đọc trực tiếp toàn bộ dữ liệu và mã M trong
+PBIX, rồi so từng dòng theo SourceRowID với kết quả tính độc lập từ CSV.
+- Số dòng, số lượng, giá, thành tiền, ngày và tất cả cờ chất lượng khớp.
+- Retail_Sales chứa đúng tập dòng IsValidSale, không thêm hoặc bỏ sai dòng.
+- 16 chỉ số Data_Quality khớp; mã M lưu trong PBIX khớp quy tắc đã ghi.
+- Cách viết hoa/thường của một số StockCode/Description đã bị Power BI
+  gộp theo cơ chế lưu trữ không phân biệt hoa/thường. CSV gốc còn nguyên.
+- Phát hiện 10 dòng TEST001/TEST002, mô tả "This is a test product.",
+  tổng 226 GBP vẫn nằm trong Retail_Sales.
+- Có 4.469 dòng thuộc nhóm mã phí, điều chỉnh, nhập tay và mẫu đã rà soát,
+  tổng 830.416,641 GBP. Cần phân loại theo mục tiêu, không tự xóa cả nhóm.
+- Có các dòng bán dương lớn với dòng C cùng khách, mã, giá và lượng đối
+  dấu; do đó tổng Retail_Sales không được gọi là doanh thu thuần.
+Kết luận kiểm tra bổ sung: đúng về kỹ thuật và các quy tắc đã áp dụng,
+nhưng cần thêm phân loại nghiệp vụ trước khi gọi là dữ liệu riêng hàng hóa
+bán thực tế đã sạch hoàn toàn. Lần kiểm tra này không sửa CSV hoặc PBIX.
+Chi tiết: G:\HHTQD\kiem_tra_du_lieu_goc_va_lam_sach.txt.
+Bằng chứng: outputs\data_preparation\audit_results.json.
+
+12. BIÊN SOẠN PHẦN NỘI DUNG BÀI TRÊN PRISM (16/10/2026)
+Đã viết và đưa vào main.tex của tài liệu Prism người dùng đang mở:
+https://prism.openai.com/?u=3cd1c935-5fbf-4b7b-9a9e-8ee19af96367&pg=1&ps=2&m=main.tex
+Nội dung gồm chuẩn bị dữ liệu, chất lượng dữ liệu, 14 biến bổ sung,
+quy tắc và giả định làm sạch, kết quả đối chiếu và giới hạn sử dụng.
+Có bảng thống kê chất lượng, bảng biến, bảng số dòng qua các bước lọc,
+công thức thành tiền và tài liệu tham khảo UCI/Microsoft.
+Đã biên dịch thành công trên Prism: bản xem trước 4 trang, tiếng Việt
+hiển thị đúng. Các đề xuất xử lý TEST/phân loại phí được ghi rõ là chưa
+áp dụng vào PBIX hiện tại.
+Bản sao mã LaTeX khớp nội dung Prism:
+G:\HHTQD\noi_dung_lam_sach_du_lieu.tex
+Ảnh xác nhận: outputs\data_preparation\prism_report_preview.jpg.
+
+13. XUẤT BẢN SAO CSV (16/10/2026)
+Người dùng sửa yêu cầu từ Excel sang CSV. Đã xuất trực tiếp từ PBIX đã lưu,
+mã hóa UTF-8 có BOM, dấu phẩy ngăn cột, ngày giờ theo ISO và giữ mã dạng text.
+- G:\HHTQD\Online_Retail_II_LamSach.csv:
+  bảng online_retail_II đầy đủ 1.067.371 dòng và 22 cột, gồm các cờ chất lượng.
+  Tổng LineAmountGBP giữ dấu: 19.287.250,568 GBP.
+- G:\HHTQD\Online_Retail_II_LamSach_Retail_Sales.csv:
+  bảng Retail_Sales 1.007.913 dòng và 22 cột.
+  Tổng LineAmountGBP: 20.476.260,448 GBP.
+- G:\HHTQD\Online_Retail_II_LamSach_Data_Quality.csv:
+  bảng Data_Quality 16 chỉ số và 2 cột.
+Đã đọc lại toàn bộ ba CSV và đối chiếu từng ô với dữ liệu xuất từ PBIX:
+PASS. Số dòng, tiêu đề, mã dòng và tổng tiền khớp. PBIX không bị thay đổi.
+CSV lưu bản chụp dữ liệu, không chứa các truy vấn Power Query của PBIX.
+Bằng chứng: outputs\data_preparation\csv_export_verification.json.
+
+14. TÍNH AOV VÀ TỶ TRỌNG HÓA ĐƠN ÍT SKU TRỰC TIẾP TRONG POWER BI (22/10/2026)
+Đã mở Online_Retail_II_LamSach.pbix bằng Power BI Desktop và tạo bằng DAX:
+- KPI_AOV: tổng giá trị bán, số hóa đơn duy nhất, AOV và tăng trưởng AOV.
+- KPI_SKU_UK: số hóa đơn tại United Kingdom có đúng 1/2/3 SKU khác nhau,
+  tổng nhóm 1-3 SKU và tỷ trọng; có hai kỳ so sánh và toàn bộ dữ liệu.
+- KPI_TongQuan: bảng trình bày kết quả tham chiếu từ hai bảng DAX trên.
+Các công thức tính trực tiếp từ Retail_Sales, không nhập cứng kết quả.
+Giai đoạn dùng ngày bắt đầu bao gồm, ngày 01/12 của năm tiếp theo không
+bao gồm; giữ các hóa đơn không có Customer ID theo phạm vi Retail_Sales.
+
+Kết quả Power BI:
+- 12/2009-11/2010: 9.834.131,644 GBP / 20.117 hóa đơn = 488,85 GBP/đơn.
+- 12/2010-11/2011: 10.004.320,474 GBP / 19.141 hóa đơn = 522,66 GBP/đơn.
+- Tăng trưởng AOV: 6,92%.
+- UK 12/2009-11/2010: 3.286 / 18.516 hóa đơn có 1-3 SKU = 17,75%.
+- UK 12/2010-11/2011: 2.811 / 17.273 hóa đơn có 1-3 SKU = 16,27%.
+- UK toàn bộ dữ liệu: 6.211 / 36.535 hóa đơn có 1-3 SKU = 17,00%.
+
+Đã định dạng AOV/tổng tiền GBP và các tỷ lệ phần trăm trong mô hình.
+Đã tạo trang báo cáo "AOV va SKU" hiển thị sáu dòng kết quả tổng quan,
+lưu vào PBIX gốc trong folder project. Bản sao trước bổ sung KPI nằm tại
+outputs\data_preparation\Online_Retail_II_LamSach_truoc_KPI_20261022.pbix.
+Đã đọc lại PBIX sau lưu, xác nhận ba bảng DAX và trang báo cáo tồn tại;
+đối chiếu các kết quả với phép tính độc lập: PASS. Chỉ số chất lượng ban
+đầu khớp; gói PBIX kiểm tra tính toàn vẹn: PASS.
+Bằng chứng: outputs\data_preparation\powerbi_kpi_verification.json.
+Ảnh kết quả: outputs\data_preparation\powerbi_aov_sku_ket_qua.png.

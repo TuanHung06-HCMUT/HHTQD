@@ -1,0 +1,14 @@
+KPI_AOV =
+VAR P0 = FILTER ( ALL ( Retail_Sales ), Retail_Sales[InvoiceDate] >= DATE ( 2009, 12, 1 ) && Retail_Sales[InvoiceDate] < DATE ( 2010, 12, 1 ) )
+VAR P1 = FILTER ( ALL ( Retail_Sales ), Retail_Sales[InvoiceDate] >= DATE ( 2010, 12, 1 ) && Retail_Sales[InvoiceDate] < DATE ( 2011, 12, 1 ) )
+VAR V0 = SUMX ( P0, Retail_Sales[LineAmountGBP] )
+VAR V1 = SUMX ( P1, Retail_Sales[LineAmountGBP] )
+VAR N0 = COUNTROWS ( SUMMARIZE ( P0, Retail_Sales[Invoice] ) )
+VAR N1 = COUNTROWS ( SUMMARIZE ( P1, Retail_Sales[Invoice] ) )
+VAR A0 = DIVIDE ( V0, N0 )
+VAR A1 = DIVIDE ( V1, N1 )
+RETURN
+    UNION (
+        ROW ( "Ky", "12/2009 - 11/2010", "Gia tri ban (GBP)", V0, "So hoa don", N0, "AOV (GBP)", A0, "Tang truong AOV", BLANK () ),
+        ROW ( "Ky", "12/2010 - 11/2011", "Gia tri ban (GBP)", V1, "So hoa don", N1, "AOV (GBP)", A1, "Tang truong AOV", DIVIDE ( A1, A0 ) - 1 )
+    )

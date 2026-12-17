@@ -1,0 +1,6 @@
+KPI_TongQuan =
+UNION (
+    SELECTCOLUMNS ( KPI_AOV, "Chi tieu", "AOV (GBP)", "Giai doan", KPI_AOV[Ky], "Ket qua", FORMAT ( KPI_AOV[AOV (GBP)], "#,##0.00" ) & " GBP" ),
+    SELECTCOLUMNS ( FILTER ( KPI_AOV, NOT ISBLANK ( KPI_AOV[Tang truong AOV] ) ), "Chi tieu", "Tang truong AOV", "Giai doan", KPI_AOV[Ky], "Ket qua", FORMAT ( KPI_AOV[Tang truong AOV], "0.00%" ) ),
+    SELECTCOLUMNS ( KPI_SKU_UK, "Chi tieu", "Hoa don UK co 1-3 SKU", "Giai doan", KPI_SKU_UK[Ky], "Ket qua", FORMAT ( KPI_SKU_UK[Ty trong 1-3 SKU], "0.00%" ) & " (" & FORMAT ( KPI_SKU_UK[Hoa don 1-3 SKU], "#,##0" ) & "/" & FORMAT ( KPI_SKU_UK[Hoa don UK], "#,##0" ) & " hoa don)" )
+)

@@ -1,0 +1,174 @@
+BÁO CÁO KIỂM TRA DỮ LIỆU GỐC VÀ FILE POWER BI ĐÃ LÀM SẠCH
+Ngày kiểm tra: 16/10/2026, múi giờ Asia/Bangkok
+
+KẾT LUẬN
+Các phép chuyển kiểu, tính tiền, đánh dấu chất lượng, nhận diện trùng và lọc
+Retail_Sales được thực hiện đúng theo các quy tắc đã ghi trong nhật ký.
+Không phát hiện mất dòng, thêm dòng, sai số lượng, sai giá hay sai cờ xử lý.
+Tuy nhiên, không nên gọi kết quả là dữ liệu hàng hóa bán thực tế đã sạch hoàn
+toàn: vẫn còn dòng sản phẩm thử nghiệm và các khoản phí/điều chỉnh trong
+Retail_Sales. Cần phân loại thêm nếu mục tiêu là phân tích riêng hàng hóa.
+
+1. PHẠM VI VÀ PHƯƠNG PHÁP
+- Nguồn: G:\HHTQD\online_retail_II.csv\online_retail_II.csv.
+- Kết quả: G:\HHTQD\Online_Retail_II_LamSach.pbix.
+- Đọc trực tiếp dữ liệu đã lưu, cấu trúc cột và mã Power Query từ PBIX bằng
+  thư viện PBIXRay. Xử lý tại máy, không tải dữ liệu lên dịch vụ bên ngoài.
+- Tính lại độc lập từ toàn bộ CSV. Ghép bằng SourceRowID và đối chiếu toàn bộ
+  22 cột của 1.067.371 dòng bảng chính và 1.007.913 dòng Retail_Sales.
+- Kiểm tra đủ 16 chỉ số Data_Quality, kiểu tiền, ngày, dữ liệu thiếu, nhóm
+  giao dịch đặc biệt và quá trình giảm số dòng theo từng điều kiện.
+- Tính tiền nguồn bằng Decimal và số nguyên phần nghìn GBP để tránh sai số
+  số thực. So sánh giá và thành tiền với Decimal lấy trực tiếp từ PBIX.
+- Đây là kiểm tra bản PBIX đã lưu; không chạy lại Refresh trong lần kiểm tra.
+- File CSV và PBIX có mã SHA-256 không đổi trước và sau kiểm tra.
+
+SHA-256 CSV:
+32569A66F3842A82B0D8C4D63B263C5D98A76BDE5D1F65C6C01BF457E541D3A9
+SHA-256 PBIX:
+371FC1B06C819384850B94F585D1F9B29FEC7270A25B0CB6572517FE041FB68D
+
+2. KẾT QUẢ ĐỐI CHIẾU
+Chỉ tiêu                                      Tính từ nguồn       Trong PBIX
+Số dòng đầy đủ                                  1.067.371          1.067.371
+Dòng trùng dư trên 8 giá trị gốc                    34.335             34.335
+Số dòng sau bỏ phần trùng dư                     1.033.036          1.033.036
+Số dòng Retail_Sales                            1.007.913          1.007.913
+Dòng đủ điều kiện phân tích khách hàng            779.425            779.425
+Dòng bán dương còn thiếu Customer ID              228.488            228.488
+Thiếu Customer ID trong nguồn                     243.007            243.007
+Thiếu Description trong nguồn                       4.382              4.382
+Hóa đơn bắt đầu C                                  19.494             19.494
+Số lượng âm                                        22.950             22.950
+Số lượng bằng 0                                         0                  0
+Đơn giá âm                                              5                  5
+Đơn giá bằng 0                                      6.202              6.202
+
+Tổng tiền (GBP, khớp đến 3 chữ số thập phân):
+- Toàn bộ nguồn, giữ dấu:                  19.287.250,568.
+- Bỏ phần trùng dư, giữ dấu:               18.855.533,698.
+- Retail_Sales, chỉ dòng dương hợp lệ:     20.476.260,448.
+
+Trong hai bảng chi tiết, Price và LineAmountGBP khớp chính xác dữ liệu
+nguồn sau chuyển đổi. Value của Data_Quality là số thực nên có sai số tổng
+rất nhỏ, lớn nhất khoảng 0,000015 GBP. Đây là sai số biểu diễn; cả ba tổng
+đều khớp khi làm tròn đến 0,001 GBP, đúng độ chính xác của nguồn.
+
+SourceRowID duy nhất, bao phủ đủ và đúng các dòng dự kiến ở cả hai bảng.
+Tất cả cờ chất lượng và biến thời gian đều khớp. Bộ giải mã PBIX biểu diễn
+InvoiceDate lệch tối đa 307 nano giây do chuyển số ngày dạng nhị phân.
+Ngày giờ khớp khi so ở độ chính xác một giây của nguồn; InvoiceDay khớp hoàn toàn.
+
+3. KIỂM TRA QUÁ TRÌNH LOẠI DÒNG
+Đây là các bước nối tiếp, các nhóm dưới đây không chồng lấn:
+  Bắt đầu:                                  1.067.371
+  Bỏ phần trùng dư:                            -34.335
+  Còn:                                      1.033.036
+  Bỏ hóa đơn C trong phần còn lại:             -19.104
+  Còn:                                      1.013.932
+  Bỏ số lượng không dương còn lại:              -3.393
+  Còn:                                      1.010.539
+  Bỏ đơn giá không dương còn lại:               -2.626
+  Kết quả Retail_Sales:                      1.007.913
+
+34.335 + 19.104 + 3.393 + 2.626 + 1.007.913 = 1.067.371.
+779.425 + 228.488 = 1.007.913.
+Không phát hiện dòng trùng dư bổ sung trong Retail_Sales sau khi chuẩn hóa
+khoảng trắng hoặc bỏ phân biệt chữ hoa/thường trên 8 cột gốc.
+
+4. ĐÁNH GIÁ CÁC BƯỚC ĐÃ LÀM
+- Giữ toàn bộ nguồn trong bảng chính và dùng cờ chất lượng: phù hợp để truy vết.
+- So trùng trên đủ 8 cột, giữ SourceRowID nhỏ nhất: đúng với giả định trùng
+  hoàn toàn. Mã hóa đơn giống nhau không bị hiểu nhầm là trùng cả dòng.
+- Giữ mã Invoice, StockCode, Customer ID dạng Text: phù hợp.
+- Quantity là số nguyên, InvoiceDate là ngày giờ: khớp mọi dòng nguồn.
+- Price và LineAmountGBP là Fixed Decimal: phù hợp với tối đa 3 chữ số lẻ
+  của Price nguồn; không mất độ chính xác tiền.
+- Trim văn bản và bỏ .0 của Customer ID: đúng. Có 213.035 Description và
+  1 StockCode được bỏ khoảng trắng đầu/cuối.
+- Không tự điền mã khách hay mô tả thiếu: phù hợp với thông tin hiện có.
+- Cờ hủy/âm/không dương và phép nhân Quantity * Price: đúng ở toàn bộ dòng.
+- Mã M lưu trong PBIX khớp logic các tệp .pq hỗ trợ. Retail_Sales thực tế
+  lọc đúng IsValidSale; Data_Quality thực tế tính từ bảng chính.
+
+5. CÁC ĐIỂM CẦN BỔ SUNG HOẶC LƯU Ý
+
+5.1. Sản phẩm thử nghiệm vẫn lọt vào Retail_Sales
+Có 10 dòng, tổng 226 GBP, mã TEST001/TEST002. Description của cả 10 dòng là
+"This is a test product.". Bộ lọc hiện tại chỉ kiểm tra trùng, C, số lượng,
+giá và mã/ngày nên các dòng này vẫn đạt IsValidSale.
+Đề xuất: thêm cờ IsTestRecord và loại khỏi phạm vi phân tích bán hàng thực
+tế, trong khi vẫn giữ ở bảng đầy đủ để truy vết.
+Nếu chỉ loại riêng 10 dòng này: còn 1.007.903 dòng, 20.476.034,448 GBP.
+Đây là kết quả giả định, chưa áp dụng sửa file trong lần kiểm tra.
+SourceRowID: 27995, 28252, 28255, 39399, 39412, 45229, 45231, 56118,
+66085, 156018.
+
+5.2. Chưa phân biệt hàng hóa với phí, điều chỉnh và bút toán nhập tay
+Retail_Sales có 4.469 dòng, tổng 830.416,641 GBP thuộc nhóm mã được rà soát:
+ADJUST, ADJUST2, AMAZONFEE, B, BANK CHARGES, C2, D, DOT, M/m, POST, S.
+Ví dụ mô tả: Adjust bad debt, Bank Charges, Discount, POSTAGE, Manual.
+Đây là nhóm cần phân loại nghiệp vụ, không có nghĩa toàn bộ đều phải xóa.
+Phí vận chuyển có thể thuộc tổng giá trị hóa đơn; dòng Manual cần xét riêng.
+Đề xuất: bổ sung nhóm hàng hóa/phí/điều chỉnh/thử nghiệm và xác định nhóm
+được tính trong từng chỉ tiêu. Không mặc định mọi Quantity > 0 và Price > 0
+đều là bán hàng hóa.
+
+5.3. Retail_Sales là tổng dòng dương, không phải doanh thu thuần sau hoàn/hủy
+Ví dụ từ dữ liệu nguồn:
+- Invoice 581483, SourceRowID 1065883: +168.469,60 GBP.
+  Có dòng C581484, SourceRowID 1065884: -168.469,60 GBP.
+- Invoice 541431, SourceRowID 587081: +77.183,60 GBP.
+  Có dòng C541433, SourceRowID 587086: -77.183,60 GBP.
+Mỗi cặp có cùng khách hàng, mã hàng, giá và số lượng đối dấu. Đây là đối
+chiếu theo thuộc tính, không phải liên kết hoàn hàng được cung cấp sẵn.
+Retail_Sales giữ dòng dương và bỏ dòng C theo đúng quy tắc đang áp dụng.
+Vì vậy dùng tổng của bảng này để gọi là doanh thu thuần sẽ sai ý nghĩa.
+Tổng có dấu 18.855.533,698 GBP cũng cần rà soát phạm vi phí/điều chỉnh
+trước khi gán nhãn doanh thu kế toán.
+
+5.4. Khác chữ hoa/thường khi Power BI lưu mô hình
+Bảng chính: 5.159 StockCode và 98 Description khác cách viết hoa/thường
+so với dữ liệu nguồn sau chuẩn hóa. Retail_Sales: 4.893 StockCode và
+3 Description có khác biệt tương tự.
+Ví dụ SourceRowID 2534: 72349b thành 72349B.
+Ví dụ SourceRowID 191989: SET Of 6 SOLDIER SKITTLES thành SET OF 6 SOLDIER SKITTLES.
+Không có khác biệt ký tự nào khác sau khi bỏ phân biệt hoa/thường.
+Đây là hành vi lưu trữ không phân biệt hoa/thường được Microsoft mô tả.
+Do đó hai phép kiểm tra yêu cầu giữ nguyên chính xác hoa/thường không đạt;
+các phép đối chiếu giá trị cho phép hành vi lưu trữ này đều đạt.
+Đề xuất ghi rõ quy ước chuẩn hóa mã hàng và giả định mã không phân biệt
+hoa/thường. Nếu nghiệp vụ phân biệt hai mã chỉ khác hoa/thường thì mô hình
+hiện tại chưa đáp ứng yêu cầu đó. CSV gốc vẫn bảo toàn cách viết ban đầu.
+
+5.5. Dữ liệu thiếu và giả định trùng
+- Retail_Sales không còn thiếu Description, nhưng vẫn có 228.488 dòng
+  thiếu Customer ID. Việc giữ lại hợp lý cho tổng dòng dương.
+- Phân tích khách hàng chỉ dùng IsCustomerAnalysisReady = True: 779.425 dòng.
+- 34.335 dòng trùng dư là trùng về giá trị. Dữ liệu không đủ chứng minh
+  mọi bản lặp đều là lỗi ghi nhận. Quy tắc giữ một lần phải được nêu là giả định.
+- TransactionType = Sale không đồng nghĩa IsValidSale = True: bảng chính
+  còn 33.757 dòng được phân loại Sale nhưng là phần trùng dư. Dùng
+  Retail_Sales hoặc IsValidSale để tính doanh số dương theo quy tắc đã chọn.
+- Năm 2009 chỉ có tháng 12; tháng 12/2011 chỉ đến ngày 09. Cần đồng nhất
+  độ phủ thời gian khi so sánh doanh số giữa các kỳ.
+
+6. KẾT LUẬN SỬ DỤNG
+Đạt về tính chính xác kỹ thuật của quy trình đã ghi nhận và số liệu đầu ra.
+Cần bổ sung phân loại TEST, phí và điều chỉnh trước khi coi Retail_Sales
+là dữ liệu riêng hàng hóa bán thực tế. Các số liệu đã báo trước đây là đúng
+cho phạm vi dòng dương theo quy tắc hiện hành, không chứng minh dữ liệu đã
+sạch hoàn toàn cho mọi mục đích phân tích.
+Lần kiểm tra này không sửa nội dung CSV hoặc PBIX.
+
+7. BẰNG CHỨNG VÀ THAM KHẢO
+- outputs\data_preparation\audit_results.json: kết quả từng phép kiểm tra,
+  so từng cột, đối chiếu chỉ số và các ví dụ truy vết.
+- outputs\data_preparation\audit_cleaned_model.py: mã kiểm tra độc lập.
+- outputs\data_preparation\saved_model_power_query.json: M đọc từ PBIX.
+- https://learn.microsoft.com/en-us/power-bi/connect-data/desktop-data-types
+  Mục Case sensitivity: khác biệt giữa Power Query và mô hình Power BI.
+- https://learn.microsoft.com/en-us/power-query/working-with-duplicates
+  Quy tắc so trùng và lưu ý phân biệt hoa/thường.
+- https://github.com/Hugoberry/pbixray
+  Công cụ đọc ngoại tuyến nội dung mô hình PBIX, chỉ đọc.

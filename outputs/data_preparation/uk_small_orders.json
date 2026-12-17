@@ -1,0 +1,58 @@
+{
+  "definition": "IsValidSale=True, Country=United Kingdom; count distinct StockCode per Invoice; includes anonymous invoices and existing service/test codes",
+  "source_rows": 1007913,
+  "uk_sales_line_rows": 926038,
+  "scopes": {
+    "12/2009 - 11/2010": {
+      "date_range": [
+        "2009-12-01",
+        "2010-12-01"
+      ],
+      "invoice_count": 18516,
+      "one_sku_invoices": 1845,
+      "two_sku_invoices": 772,
+      "three_sku_invoices": 669,
+      "small_1_to_3_sku_invoice_count": 3286,
+      "small_share_percent": "17.74681356664506372866709873",
+      "small_share_percent_2dp": "17.75",
+      "uk_sales_amount_gbp": "8408452.023",
+      "uk_aov_gbp": "454.1181693130265716137394686",
+      "invoice_count_histogram_reconciles": true,
+      "small_if_counting_lines_instead_of_distinct_skus": 3279
+    },
+    "12/2010 - 11/2011": {
+      "date_range": [
+        "2010-12-01",
+        "2011-12-01"
+      ],
+      "invoice_count": 17273,
+      "one_sku_invoices": 1441,
+      "two_sku_invoices": 741,
+      "three_sku_invoices": 629,
+      "small_1_to_3_sku_invoice_count": 2811,
+      "small_share_percent": "16.27395356915417124992763272",
+      "small_share_percent_2dp": "16.27",
+      "uk_sales_amount_gbp": "8410124.354",
+      "uk_aov_gbp": "486.8942484802871533607364094",
+      "invoice_count_histogram_reconciles": true,
+      "small_if_counting_lines_instead_of_distinct_skus": 2808
+    },
+    "Toan bo du lieu": {
+      "date_range": [
+        "2009-12-01",
+        "2011-12-10"
+      ],
+      "invoice_count": 36535,
+      "one_sku_invoices": 3342,
+      "two_sku_invoices": 1548,
+      "three_sku_invoices": 1321,
+      "small_1_to_3_sku_invoice_count": 6211,
+      "small_share_percent": "17.00013685507048036129738607",
+      "small_share_percent_2dp": "17.00",
+      "uk_sales_amount_gbp": "17410196.117",
+      "uk_aov_gbp": "476.5347233337895169016012043",
+      "invoice_count_histogram_reconciles": true,
+      "small_if_counting_lines_instead_of_distinct_skus": 6201
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "definition": "SUM(LineAmountGBP) / DISTINCTCOUNT(Invoice), IsValidSale=True; includes anonymous sales",
+  "periods": [
+    {
+      "period": "12/2009 - 11/2010",
+      "start_inclusive": "2009-12-01",
+      "end_exclusive": "2010-12-01",
+      "line_rows": 483034,
+      "distinct_orders": 20117,
+      "amount_gbp": "9834131.644",
+      "aov_gbp": "488.8468282547099468111547447",
+      "aov_gbp_2dp": "488.85",
+      "identified_customers_only": {
+        "orders": 18437,
+        "amount_gbp": "8487577.374",
+        "aov_gbp": "460.3556638281716114335304008"
+      }
+    },
+    {
+      "period": "12/2010 - 11/2011",
+      "start_inclusive": "2010-12-01",
+      "end_exclusive": "2011-12-01",
+      "line_rows": 500045,
+      "distinct_orders": 19141,
+      "amount_gbp": "10004320.474",
+      "aov_gbp": "522.6644623582884906744684186",
+      "aov_gbp_2dp": "522.66",
+      "identified_customers_only": {
+        "orders": 17754,
+        "amount_gbp": "8370018.454",
+        "aov_gbp": "471.4440945139123577785287822"
+      }
+    }
+  ],
+  "growth_pct": "6.917838502566313285548297200",
+  "growth_pct_2dp": "6.92",
+  "cross_check_against_full_cleaned_csv": "PASS"
+}

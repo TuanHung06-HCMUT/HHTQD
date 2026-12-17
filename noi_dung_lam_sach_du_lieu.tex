@@ -1,0 +1,266 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,booktabs,tabularx,longtable,array,enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\renewcommand{\arraystretch}{1.15}
+\setlist{nosep,leftmargin=*}
+\newcommand{\field}[1]{{\small\texttt{\detokenize{#1}}}}
+\newcommand{\num}[1]{\mbox{#1}}
+\title{Chuẩn bị dữ liệu, chất lượng dữ liệu,\\các biến chuyển đổi và giả định\\[0.35em]\large Làm sạch tập dữ liệu Online Retail II}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2em}
+
+\section{Chuẩn bị dữ liệu}
+
+Bộ dữ liệu được sử dụng là \emph{Online Retail II}, phản ánh các giao dịch
+của một doanh nghiệp bán lẻ trực tuyến tại Vương quốc Anh trong khoảng
+01/12/2009--09/12/2011. Theo mô tả của UCI, doanh nghiệp kinh doanh chủ yếu
+các mặt hàng quà tặng và có nhiều khách hàng bán sỉ \cite{uci}.
+Tệp CSV trong dự án gồm \num{1.067.371} dòng và 8 cột:
+\field{Invoice}, \field{StockCode}, \field{Description}, \field{Quantity},
+\field{InvoiceDate}, \field{Price}, \field{Customer ID} và \field{Country}.
+Mỗi dòng là một chi tiết hàng hoặc khoản ghi nhận trên hóa đơn; một hóa đơn
+có thể xuất hiện ở nhiều dòng. Vì vậy, số dòng dữ liệu không được hiểu là
+số đơn hàng.
+
+Dữ liệu được nhập vào Power BI Desktop bằng Power Query với mã hóa UTF-8,
+dấu phẩy phân cách cột và thiết lập chuyển kiểu tường minh. Các mã hóa đơn,
+mã hàng và mã khách hàng được lưu dưới dạng văn bản để giữ ý nghĩa định
+danh. \field{Quantity} được chuyển sang số nguyên; \field{InvoiceDate}
+sang ngày giờ; \field{Price} sang số thập phân cố định. Đơn giá có đơn vị
+GBP theo tài liệu nguồn \cite{uci}; tệp CSV sử dụng tên \field{Price}
+tương ứng với \field{UnitPrice} trong mô tả UCI.
+
+Ở các cột văn bản, ký tự điều khiển và khoảng trắng đầu/cuối được làm sạch;
+chuỗi rỗng được chuyển thành giá trị thiếu. Hậu tố \field{.0} trong mã
+khách hàng được bỏ đi sau khi xác nhận không có mã chứa phần thập phân
+khác 0. Việc chuẩn hóa khoảng trắng làm thay đổi \num{213.035} giá trị
+\field{Description} và 1 giá trị \field{StockCode}. Không tự suy đoán mã
+khách hàng, mô tả sản phẩm hay tên quốc gia còn thiếu hoặc chưa rõ nghĩa.
+
+Để bảo đảm khả năng truy vết, tệp CSV gốc được giữ nguyên và một chỉ số
+\field{SourceRowID} được tạo theo thứ tự dòng nguồn, bắt đầu từ 1 sau dòng
+tiêu đề. Mô hình gồm ba bảng: \field{online_retail_II} giữ toàn bộ dòng
+sau chuẩn hóa và bổ sung cờ chất lượng; \field{Retail_Sales} chứa các dòng
+dương đạt điều kiện đã quy định; \field{Data_Quality} tổng hợp 16 chỉ số
+kiểm tra. Hai bảng chi tiết cùng chứa nhiều dòng có chung nguồn, do đó
+không cộng giá trị của hai bảng để tính tổng doanh số.
+
+\section{Đánh giá chất lượng dữ liệu}
+
+Việc đánh giá được thực hiện trên toàn bộ tệp nguồn, sau đó đối chiếu với
+dữ liệu thực tế lưu trong PBIX theo \field{SourceRowID}. Các vấn đề chính
+được trình bày trong Bảng~\ref{tab:quality}. Tỷ lệ sử dụng mẫu số
+\num{1.067.371} dòng nguồn; các nhóm có thể chồng lấn nên không cộng các
+tỷ lệ để suy ra tỷ lệ dòng cần loại.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Chất lượng dữ liệu trước khi lọc phạm vi phân tích}
+\label{tab:quality}
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+\textbf{Đặc điểm} & \textbf{Số dòng} & \textbf{Tỷ lệ (\%)} \\
+\midrule
+Thiếu mã khách hàng & 243.007 & 22,767 \\
+Thiếu mô tả & 4.382 & 0,411 \\
+Trùng dư trên đủ 8 giá trị gốc & 34.335 & 3,217 \\
+Hóa đơn bắt đầu bằng C & 19.494 & 1,826 \\
+Số lượng âm & 22.950 & 2,150 \\
+Số lượng bằng 0 & 0 & 0,000 \\
+Đơn giá âm & 5 & $<0{,}001$ \\
+Đơn giá bằng 0 & 6.202 & 0,581 \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\raggedright\footnotesize Nguồn: tính toán độc lập từ toàn bộ CSV và đối
+chiếu với PBIX trong dự án ngày 16/10/2026.
+\end{table}
+
+\textbf{Tính đầy đủ.} Thiếu mã khách hàng là vấn đề lớn nhất, ảnh hưởng đến
+khả năng phân nhóm và theo dõi hành vi mua hàng. Tuy nhiên, một dòng thiếu
+mã khách hàng vẫn có thể có ngày, số lượng và đơn giá hợp lệ. Vì vậy, dòng
+này được giữ trong phạm vi tổng dòng dương, nhưng không được sử dụng cho
+phân tích ở cấp khách hàng. Mô tả thiếu được giữ nguyên dưới dạng null và
+gắn cờ, thay vì điền tên sản phẩm bằng suy đoán.
+
+\textbf{Tính duy nhất và hợp lệ.} Có \num{34.335} dòng trùng dư khi so đủ
+8 giá trị gốc. Số này là số lần xuất hiện sau lần đầu, không phải số nhóm
+trùng. Không phát hiện giá trị không chuyển được kiểu ở các cột số lượng,
+đơn giá và ngày giờ. Hóa đơn bắt đầu bằng C biểu thị giao dịch hủy theo
+tài liệu nguồn \cite{uci}; số lượng hoặc giá âm được giữ trong bảng đầy
+đủ và phân loại để đối chiếu, thay vì tự đổi dấu.
+
+\textbf{Tính nhất quán.} Dữ liệu nguồn có đơn giá tối đa 3 chữ số thập
+phân. Kiểu số thập phân cố định của \field{Price} và \field{LineAmountGBP}
+bảo toàn độ chính xác này. Một số cách viết hoa/thường của mã hàng hoặc
+mô tả bị gộp khi nạp vào mô hình Power BI. Đây là hành vi lưu trữ không
+phân biệt hoa/thường của Power BI, trong khi Power Query phân biệt
+hoa/thường \cite{microsoft}. Đối chiếu không phát hiện khác biệt ký tự
+nào khác sau khi bỏ phân biệt hoa/thường; cách viết nguyên gốc vẫn có thể
+truy lại từ CSV.
+
+\textbf{Ý nghĩa nghiệp vụ.} Bộ lọc số lượng dương và giá dương chưa đủ
+để xác nhận một dòng là bán hàng hóa thực tế. Trong \field{Retail_Sales}
+hiện có 10 dòng mang mã \field{TEST001}/\field{TEST002}, mô tả là sản phẩm
+thử nghiệm, tổng 226 GBP. Ngoài ra, có \num{4.469} dòng thuộc nhóm mã phí,
+điều chỉnh, nhập tay và mẫu được rà soát, tổng \num{830.416,641} GBP.
+Nhóm này gồm các mã như \field{POST}, \field{DOT}, \field{BANK CHARGES},
+\field{ADJUST} và \field{M}. Đây là các đối tượng cần phân loại thêm;
+không mặc định mọi khoản phí hay bút toán nhập tay đều phải loại bỏ.
+
+\section{Các biến chuyển đổi}
+
+Từ 8 cột gốc, quy trình tạo thêm 14 cột để hình thành bảng chi tiết gồm
+22 cột. Các biến bổ sung phục vụ ba mục đích: truy vết dòng nguồn,
+xác định phạm vi phân tích và tổng hợp theo giá trị/thời gian.
+
+{\small
+\begin{longtable}{@{}p{0.40\linewidth}p{0.55\linewidth}@{}}
+\caption{Các biến bổ sung và ý nghĩa}\label{tab:variables}\\
+\toprule
+\textbf{Biến} & \textbf{Cách xác định và công dụng} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Biến} & \textbf{Cách xác định và công dụng} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\field{SourceRowID} & Chỉ số dòng nguồn, dùng để truy vết và xác định lần xuất hiện đầu. \\
+\field{IsExactDuplicate} & Đúng đối với các lần xuất hiện sau lần đầu của bản ghi trùng trên đủ 8 giá trị gốc. \\
+\field{IsCancellation} & Đúng khi mã hóa đơn bắt đầu bằng C, không phân biệt hoa/thường. \\
+\field{MissingCustomerID}, \field{MissingDescription} & Cờ thiếu mã khách hàng hoặc mô tả sau chuẩn hóa văn bản. \\
+\field{NonPositivePrice} & Đúng khi đơn giá nhỏ hơn hoặc bằng 0. \\
+\field{TransactionType} & Phân loại theo thứ tự ưu tiên: hủy, số lượng âm/điều chỉnh, số lượng bằng 0, giá không dương, hoặc Sale. \\
+\field{IsValidSale} & Đúng khi không trùng dư, không phải hóa đơn C, số lượng và giá dương, đồng thời có ngày, mã hóa đơn và mã hàng. \\
+\field{IsCustomerAnalysisReady} & Đúng khi đạt \field{IsValidSale} và có mã khách hàng. \\
+\field{LineAmountGBP} & Thành tiền dòng bằng số lượng nhân đơn giá; giữ nguyên dấu. \\
+\field{InvoiceDay} & Phần ngày của \field{InvoiceDate}, dùng để tổng hợp theo ngày. \\
+\field{Year}, \field{MonthNumber}, \field{YearMonth} & Năm, tháng và nhãn năm--tháng dạng YYYY-MM, dùng để nhóm và sắp xếp thời gian. \\
+\end{longtable}
+}
+
+Với dòng dữ liệu $i$, biến giá trị được tính theo công thức:
+\begin{equation}
+  \mathrm{LineAmountGBP}_i = \mathrm{Quantity}_i \times \mathrm{Price}_i.
+\end{equation}
+Giữ nguyên dấu giúp bảo toàn thông tin ở các giao dịch hủy hoặc điều chỉnh.
+Các biến thời gian chỉ được tách từ ngày giờ nguồn, không tự chuyển đổi
+múi giờ. Cần lưu ý \field{TransactionType}=Sale không đồng nghĩa với
+\field{IsValidSale}=True: một dòng trùng dư vẫn có thể mang loại Sale.
+Để tính tổng dòng dương theo quy tắc hiện tại, sử dụng \field{Retail_Sales}
+hoặc điều kiện \field{IsValidSale}=True.
+
+\section{Quy tắc xử lý, giả định và kết quả}
+
+\subsection{Quy tắc và giả định làm sạch}
+
+Quy trình áp dụng các nguyên tắc sau:
+\begin{enumerate}[label=\arabic*.]
+\item \textbf{Trùng hoàn toàn:} giả định các bản lặp của cùng 8 giá trị gốc
+là phần trùng dư; giữ dòng có \field{SourceRowID} nhỏ nhất trong phạm vi
+\field{Retail_Sales}. Bảng đầy đủ vẫn giữ mọi lần xuất hiện. Do dữ liệu
+không có khóa chi tiết hóa đơn duy nhất, đây là giả định xử lý, chưa phải
+bằng chứng tất cả các bản lặp đều là lỗi ghi nhận.
+\item \textbf{Hủy và giá trị không dương:} không đưa hóa đơn C, số lượng
+không dương hoặc giá không dương vào tổng dòng dương. Các dòng này vẫn
+được giữ để kiểm tra hoàn/hủy và điều chỉnh khi cần.
+\item \textbf{Dữ liệu thiếu:} không điền mã khách hàng, mô tả, giá hoặc số
+lượng bằng giá trị suy đoán. Chỉ yêu cầu mã khách hàng khi phân tích ở
+cấp khách hàng; không loại dòng bán dương chỉ vì thiếu mã này.
+\item \textbf{Giá trị lớn:} không tự loại ngoại lệ theo ngưỡng thống kê,
+vì tập dữ liệu có khách bán sỉ. Những giao dịch lớn cần được đối chiếu
+nghiệp vụ, đặc biệt với dòng C có cùng khách, mã hàng, giá và lượng đối dấu.
+\item \textbf{Đơn vị và mã định danh:} giữ đơn vị GBP, không quy đổi tiền
+tệ; coi mã là nhãn thay vì đại lượng tính toán. Việc dùng mã trong mô
+hình Power BI hiện tại hàm ý các biến thể chỉ khác hoa/thường được gộp;
+nếu nghiệp vụ phân biệt chúng, cần thiết kế khóa khác.
+\item \textbf{Thời gian:} giữ nguyên ngày giờ do chưa có thông tin múi giờ
+đủ tin cậy. Năm 2009 chỉ có tháng 12, còn tháng 12/2011 chỉ đến ngày 09;
+so sánh giữa các kỳ cần sử dụng độ phủ thời gian tương đương.
+\end{enumerate}
+
+\subsection{Kết quả sau xử lý và đối chiếu}
+
+Để tránh cộng trùng các nhóm bất thường, Bảng~\ref{tab:waterfall} thể hiện
+các bước lọc nối tiếp. Số dòng loại ở mỗi bước chỉ được tính trong phần
+dữ liệu còn lại sau bước trước.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Đối chiếu số dòng qua các bước lọc}
+\label{tab:waterfall}
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+\textbf{Bước} & \textbf{Dòng loại} & \textbf{Dòng còn lại} \\
+\midrule
+Dữ liệu nguồn & -- & 1.067.371 \\
+Loại phần trùng dư & 34.335 & 1.033.036 \\
+Loại hóa đơn C còn lại & 19.104 & 1.013.932 \\
+Loại số lượng không dương còn lại & 3.393 & 1.010.539 \\
+Loại đơn giá không dương còn lại & 2.626 & 1.007.913 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Kết quả \field{Retail_Sales} có \num{1.007.913} dòng, tương đương 94,429\%
+dữ liệu nguồn. Trong đó, \num{779.425} dòng có mã khách hàng và
+\num{228.488} dòng không có mã khách hàng. Tổng giá trị dòng dương sau
+bỏ trùng dư là \num{20.476.260,448} GBP. Để đối chiếu, tổng thành tiền
+có dấu của toàn bộ nguồn là \num{19.287.250,568} GBP; sau bỏ trùng dư là
+\num{18.855.533,698} GBP. Các tổng này có phạm vi khác nhau nên không
+được sử dụng thay thế nhau.
+
+Việc kiểm tra độc lập xác nhận tập dòng, số lượng, giá, thành tiền,
+biến thời gian và các cờ chất lượng khớp với dữ liệu thực tế trong PBIX.
+Cả 16 chỉ số của \field{Data_Quality} đều khớp; các tổng tiền của bảng
+kiểm tra khớp đến 3 chữ số thập phân của nguồn. Không phát hiện dòng
+trùng dư bổ sung trong \field{Retail_Sales} sau chuẩn hóa khoảng trắng
+hoặc bỏ phân biệt hoa/thường trên 8 cột gốc.
+
+\subsection{Giới hạn và nội dung cần bổ sung}
+
+\field{Retail_Sales} hiện là phạm vi \emph{dòng dương theo bộ quy tắc đã
+chọn}, chưa phải tập riêng hàng hóa bán thực tế hay doanh thu thuần sau
+hoàn/hủy. Chẳng hạn, hóa đơn 581483 có dòng dương \num{168.469,60} GBP
+và có dòng C581484 đối ứng về khách hàng, mã hàng, giá và số lượng đối dấu.
+Chỉ tính dòng dương sẽ không phản ánh phần hủy này. Sự khớp thuộc tính
+không thay thế cho một khóa liên kết hoàn hàng được xác nhận nghiệp vụ.
+
+Hai nội dung cần bổ sung là gắn cờ dòng thử nghiệm và phân loại hàng hóa,
+phí, điều chỉnh, nhập tay. Đây là \textbf{đề xuất chưa áp dụng vào PBIX
+hiện tại}. Nếu chỉ loại riêng 10 dòng TEST, tập dòng dương sẽ còn
+\num{1.007.903} dòng và \num{20.476.034,448} GBP. Với nhóm phí/điều chỉnh,
+quyết định giữ hay loại cần phụ thuộc mục tiêu: phí vận chuyển có thể
+thuộc tổng hóa đơn, trong khi phân tích sản phẩm cần tách riêng. Vì vậy,
+kết quả hiện tại đáp ứng việc chuẩn hóa, truy vết và lọc theo quy tắc đã
+công bố; các kết luận kinh doanh tiếp theo phải sử dụng đúng phạm vi và
+nêu rõ các giả định còn lại.
+
+\begin{thebibliography}{9}
+\bibitem{uci}
+Chen, D. (2012). \emph{Online Retail II [Dataset]}.
+UCI Machine Learning Repository.
+\url{https://doi.org/10.24432/C5CG6D}.
+\bibitem{microsoft}
+Microsoft. \emph{Data types in Power BI}, mục Case sensitivity.
+\url{https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-data-types}.
+Truy cập ngày 16/10/2026.
+\end{thebibliography}
+
+\end{document}

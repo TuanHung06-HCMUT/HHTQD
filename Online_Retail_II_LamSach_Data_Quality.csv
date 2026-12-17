@@ -1,0 +1,17 @@
+﻿Metric,Value
+Source rows retained,1067371.0
+Exact duplicate excess (all 8 source columns),34335.0
+Rows after excluding exact duplicate excess,1033036.0
+Missing Customer ID,243007.0
+Missing Description,4382.0
+Cancellation rows (Invoice begins C),19494.0
+Negative quantity rows,22950.0
+Zero quantity rows,0.0
+Negative price rows,5.0
+Zero price rows,6202.0
+Valid positive sales rows (deduplicated),1007913.0
+Customer analysis rows (deduplicated),779425.0
+Valid sales without Customer ID,228488.0
+Signed line amount GBP (all source rows),19287250.567992333
+Signed line amount GBP (deduplicated),18855533.697996743
+Positive sales amount GBP (deduplicated),20476260.44798465
